@@ -1,0 +1,539 @@
+{
+  "date": "2026-11-29",
+  "generated_at": "2026-11-29T02:34:19Z",
+  "quotes": {
+    "indices": [
+      {
+        "symbol": "^KS11",
+        "price": 4915.68,
+        "prev_close": 4711.21,
+        "change": 204.47,
+        "change_pct": 4.34,
+        "volume": 187629,
+        "currency": "KRW",
+        "market_time": 1795777540,
+        "quote_time": "2026-11-27T11:05:40Z",
+        "name": "코스피"
+      },
+      {
+        "symbol": "^KQ11",
+        "price": 708.99,
+        "prev_close": 655.71,
+        "change": 53.28,
+        "change_pct": 8.126,
+        "volume": 520313,
+        "currency": "KRW",
+        "market_time": 1795777540,
+        "quote_time": "2026-11-27T11:05:40Z",
+        "name": "코스닥"
+      },
+      {
+        "symbol": "^IXIC",
+        "price": 24129.5,
+        "prev_close": 23585.803,
+        "change": 543.697,
+        "change_pct": 2.305,
+        "volume": 4955552000,
+        "currency": "USD",
+        "market_time": 1795806959,
+        "quote_time": "2026-11-27T19:15:59Z",
+        "name": "나스닥"
+      },
+      {
+        "symbol": "KRW=X",
+        "price": 1333.9,
+        "prev_close": 1343.06,
+        "change": -9.16,
+        "change_pct": -0.682,
+        "volume": 0,
+        "currency": "KRW",
+        "market_time": 1795836631,
+        "quote_time": "2026-11-28T03:30:31Z",
+        "name": "원/달러"
+      }
+    ],
+    "stocks": [
+      {
+        "symbol": "005930.KS",
+        "price": 179100.0,
+        "prev_close": 171300.0,
+        "change": 7800.0,
+        "change_pct": 4.553,
+        "volume": 16011019,
+        "currency": "KRW",
+        "market_time": 1795761004,
+        "quote_time": "2026-11-27T06:30:04Z",
+        "name": "삼성전자",
+        "stale": true,
+        "level_context": {
+          "last_close": 179100.0,
+          "period_high": 362500.0,
+          "period_low": 170700.0,
+          "pct_from_high": -50.59310344827587,
+          "pct_from_low": 4.92091388400703,
+          "box_high": 229000.0,
+          "box_low": 170700.0,
+          "box_window": 20,
+          "samples": 126
+        },
+        "consensus": {
+          "price_targets": {
+            "current": 179100.0,
+            "high": 690000.0,
+            "low": 213000.0,
+            "mean": 455166.66,
+            "median": 445000.0
+          },
+          "recommendations": [
+            {
+              "period": "0m",
+              "strongBuy": 11,
+              "buy": 24,
+              "hold": 1,
+              "sell": 0,
+              "strongSell": 0
+            },
+            {
+              "period": "-1m",
+              "strongBuy": 12,
+              "buy": 24,
+              "hold": 0,
+              "sell": 0,
+              "strongSell": 0
+            },
+            {
+              "period": "-2m",
+              "strongBuy": 11,
+              "buy": 24,
+              "hold": 1,
+              "sell": 0,
+              "strongSell": 0
+            },
+            {
+              "period": "-3m",
+              "strongBuy": 11,
+              "buy": 25,
+              "hold": 1,
+              "sell": 0,
+              "strongSell": 0
+            }
+          ]
+        }
+      },
+      {
+        "symbol": "000660.KS",
+        "price": 1110000.0,
+        "prev_close": 1043000.0,
+        "change": 67000.0,
+        "change_pct": 6.424,
+        "volume": 3299870,
+        "currency": "KRW",
+        "market_time": 1795761019,
+        "quote_time": "2026-11-27T06:30:19Z",
+        "name": "SK하이닉스",
+        "stale": true,
+        "level_context": {
+          "last_close": 1110000.0,
+          "period_high": 2919000.0,
+          "period_low": 1030000.0,
+          "pct_from_high": -61.973278520041106,
+          "pct_from_low": 7.766990291262135,
+          "box_high": 1472000.0,
+          "box_low": 1030000.0,
+          "box_window": 20,
+          "samples": 126
+        },
+        "consensus": {
+          "price_targets": {
+            "current": 1110000.0,
+            "high": 4700000.0,
+            "low": 1350000.0,
+            "mean": 2957152.2,
+            "median": 3000000.0
+          },
+          "recommendations": [
+            {
+              "period": "0m",
+              "strongBuy": 12,
+              "buy": 28,
+              "hold": 1,
+              "sell": 0,
+              "strongSell": 0
+            },
+            {
+              "period": "-1m",
+              "strongBuy": 12,
+              "buy": 28,
+              "hold": 1,
+              "sell": 0,
+              "strongSell": 0
+            },
+            {
+              "period": "-2m",
+              "strongBuy": 11,
+              "buy": 28,
+              "hold": 1,
+              "sell": 0,
+              "strongSell": 0
+            },
+            {
+              "period": "-3m",
+              "strongBuy": 11,
+              "buy": 27,
+              "hold": 1,
+              "sell": 0,
+              "strongSell": 0
+            }
+          ]
+        }
+      },
+      {
+        "symbol": "688825.SS",
+        "price": 36.93,
+        "prev_close": 32.69,
+        "change": 4.24,
+        "change_pct": 12.97,
+        "volume": 529170867,
+        "currency": "CNY",
+        "market_time": 1795762800,
+        "quote_time": "2026-11-27T07:00:00Z",
+        "name": "창신메모리",
+        "stale": true,
+        "krw_rate": {
+          "symbol": "CNYKRW=X",
+          "rate": 200.485,
+          "quote_time": "2026-11-28T03:59:00Z"
+        },
+        "level_context": {
+          "last_close": 36.93000030517578,
+          "period_high": 61.79999923706055,
+          "period_low": 32.689998626708984,
+          "pct_from_high": -40.242717215068495,
+          "pct_from_low": 12.970332996595946,
+          "box_high": 44.09000015258789,
+          "box_low": 32.689998626708984,
+          "box_window": 20,
+          "samples": 84
+        },
+        "consensus": {
+          "price_targets": {
+            "current": 36.93,
+            "high": 116.0,
+            "low": 22.0,
+            "mean": 69.80714,
+            "median": 67.5
+          },
+          "recommendations": [
+            {
+              "period": "0m",
+              "strongBuy": 4,
+              "buy": 10,
+              "hold": 1,
+              "sell": 1,
+              "strongSell": 0
+            },
+            {
+              "period": "-1m",
+              "strongBuy": 4,
+              "buy": 8,
+              "hold": 1,
+              "sell": 1,
+              "strongSell": 0
+            },
+            {
+              "period": "-2m",
+              "strongBuy": 3,
+              "buy": 5,
+              "hold": 1,
+              "sell": 1,
+              "strongSell": 0
+            },
+            {
+              "period": "-3m",
+              "strongBuy": 3,
+              "buy": 3,
+              "hold": 1,
+              "sell": 1,
+              "strongSell": 0
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "calendar": [],
+  "research_reports": {
+    "삼성전자": [
+      {
+        "date": "2026-11-04",
+        "title": "삼성전자(005930) STRESS TEST",
+        "url": "http://consensus.hankyung.com/analysis/downpdf?report_idx=653749",
+        "target_price": "370,000",
+        "opinion": "Buy",
+        "analyst": "고의영",
+        "broker": "iM증권"
+      },
+      {
+        "date": "2026-10-30",
+        "title": "삼성전자(005930) 실적은 좋지만, 주주환원은 아쉽다",
+        "url": "http://consensus.hankyung.com/analysis/downpdf?report_idx=653517",
+        "target_price": "350,000",
+        "opinion": "매수",
+        "analyst": "김운호",
+        "broker": "IBK투자증권"
+      },
+      {
+        "date": "2026-10-30",
+        "title": "삼성전자(005930) 결국 제자리를 찾아갈 것",
+        "url": "http://consensus.hankyung.com/analysis/downpdf?report_idx=653481",
+        "target_price": "500,000",
+        "opinion": "Buy",
+        "analyst": "류형근",
+        "broker": "대신증권"
+      }
+    ],
+    "SK하이닉스": [
+      {
+        "date": "2026-11-04",
+        "title": "SK하이닉스(000660) HBM 하나로 시가총액 설명",
+        "url": "http://consensus.hankyung.com/analysis/downpdf?report_idx=653750",
+        "target_price": "2,300,000",
+        "opinion": "Buy",
+        "analyst": "고의영",
+        "broker": "iM증권"
+      },
+      {
+        "date": "2026-10-29",
+        "title": "SK하이닉스(000660) 실적은 우려를 불식시킬 것",
+        "url": "http://consensus.hankyung.com/analysis/downpdf?report_idx=653446",
+        "target_price": "3,200,000",
+        "opinion": "매수",
+        "analyst": "김운호",
+        "broker": "IBK투자증권"
+      },
+      {
+        "date": "2026-10-29",
+        "title": "SK하이닉스(000660) 여전히 강력하다",
+        "url": "http://consensus.hankyung.com/analysis/downpdf?report_idx=653440",
+        "target_price": "4,000,000",
+        "opinion": "매수",
+        "analyst": "한동희",
+        "broker": "SK증권"
+      }
+    ]
+  },
+  "investor_trend": {
+    "dates": [
+      "2026-11-23",
+      "2026-11-24",
+      "2026-11-25",
+      "2026-11-26",
+      "2026-11-27"
+    ],
+    "series": {
+      "SK하이닉스": {
+        "순매수": {
+          "외국인": [
+            0,
+            0,
+            0,
+            0,
+            400482072000
+          ],
+          "개인": [
+            0,
+            0,
+            0,
+            0,
+            -508438985500
+          ],
+          "기관": [
+            0,
+            0,
+            0,
+            0,
+            -258053554500
+          ]
+        },
+        "매수": {
+          "외국인": [
+            0,
+            0,
+            0,
+            0,
+            1129941978004
+          ],
+          "개인": [
+            0,
+            0,
+            0,
+            0,
+            709619365500
+          ],
+          "기관": [
+            0,
+            0,
+            0,
+            0,
+            1041730749000
+          ]
+        },
+        "매도": {
+          "외국인": [
+            0,
+            0,
+            0,
+            0,
+            729459906004
+          ],
+          "개인": [
+            0,
+            0,
+            0,
+            0,
+            1218058351000
+          ],
+          "기관": [
+            0,
+            0,
+            0,
+            0,
+            1299784303500
+          ]
+        }
+      },
+      "삼성전자": {
+        "순매수": {
+          "외국인": [
+            0,
+            0,
+            0,
+            0,
+            453449389000
+          ],
+          "개인": [
+            0,
+            0,
+            0,
+            0,
+            -534519664550
+          ],
+          "기관": [
+            0,
+            0,
+            0,
+            0,
+            86709697600
+          ]
+        },
+        "매수": {
+          "외국인": [
+            0,
+            0,
+            0,
+            0,
+            874398884925
+          ],
+          "개인": [
+            0,
+            0,
+            0,
+            0,
+            581477950950
+          ],
+          "기관": [
+            0,
+            0,
+            0,
+            0,
+            1062711624500
+          ]
+        },
+        "매도": {
+          "외국인": [
+            0,
+            0,
+            0,
+            0,
+            420949495925
+          ],
+          "개인": [
+            0,
+            0,
+            0,
+            0,
+            1115997615500
+          ],
+          "기관": [
+            0,
+            0,
+            0,
+            0,
+            976001926900
+          ]
+        }
+      }
+    }
+  },
+  "market_news": [
+    {
+      "title": "\"증안펀드 40조까지 확대 가능…이르면 12월 1∼2조 투입\"",
+      "summary": "2020년 3월 조성된 증권시장안정펀드의 현재 총 약정 규모는 10조7600억원으로, 5대 금융그룹 중심 민간 금융사 8조원·산업은행 2조원·기타 기관 7600억원으로 구성돼 있다. 한국씨티은행 김진욱 이코노미스트는 11월 27일 보고서에서 약정 규모가 20조~40조원까지 늘어날 수 있고 금융당국이 12월 초 확대 방안을 발표할 가능성이 있다고 봤다(한국씨티은행). 민간은 리스크위원회·이사회 절차에 1~2개월이 걸리는 만큼 기존 약정분 1~2조원이 이르면 12월에 먼저 집행될 수 있으며, 주주환원 정책·투자손실 위험·위험가중자산 규제 때문에 민간의 대폭 증액은 어렵다는 평가다(한국씨티은행).",
+      "url": "https://www.hankyung.com/article/2026112965247",
+      "source": "한국경제 금융"
+    },
+    {
+      "title": "\"금리 오르면 이자부담 가구 소비 위축…내수 회복 지연 우려\"",
+      "summary": "현대경제연구원은 금리 상승으로 이자비용이 늘어나면 대출이자 부담이 큰 가구를 중심으로 민간소비 회복이 지연될 것으로 분석했다(현대경제연구원). 금리 상승이 가계의 가처분소득을 줄여 내수 회복 시점을 늦출 수 있다는 지적이다.",
+      "url": "https://www.yna.co.kr/view/AKR20261128052000002",
+      "source": "연합뉴스 경제"
+    },
+    {
+      "title": "'안전자산' 금의 배신…금리 인상 공포에 고점 대비 33% 급락",
+      "summary": "국제 금 가격은 1월 29일 온스당 5,318.4달러로 사상 최고치를 기록한 뒤 고점 대비 33.02% 하락했고, 국내 금 가격도 1월 고점 대비 44% 떨어졌다. 기사는 주요국 기준금리가 계속 오를 것이라는 기대와 달러 강세로 금의 투자 매력이 줄어든 것을 하락 배경으로 지목했다.",
+      "url": "https://www.hankyung.com/article/202611262188i",
+      "source": "한국경제 경제"
+    },
+    {
+      "title": "예산안 처리 시한 사흘 앞…162조 미래대응기금 놓고 與 '원안 사수'·野 '전액 삭감'",
+      "summary": "내년도 예산안의 법정 처리 시한인 12월 2일을 사흘 앞두고 여야가 162조원 규모 미래대응기금 신설을 두고 접점을 찾지 못하고 있다. 초과 세수를 미래 투자에 쓰자는 더불어민주당과 나랏빚 상환에 먼저 쓰자는 국민의힘이 맞선 가운데, 예산결산특별위원회 조정소위에서 심사가 보류된 기금 사업 135개를 놓고 막판 협상이 진행 중이다. 과반 의석을 가진 민주당이 자체 수정안으로 단독 처리할 가능성도 거론된다.",
+      "url": "https://www.etnews.com/20261129000035",
+      "source": "전자신문 증권"
+    }
+  ],
+  "stock_news": {
+    "삼성전자": [
+      {
+        "title": "삼성, CES 2027서 휴머노이드 첫선…'일하는 로봇 손'사업화 시동",
+        "summary": "삼성전자가 내년 1월 CES 2027에서 자체 개발 휴머노이드를 처음 공개한다. 지난 7월 대표이사 직속으로 출범한 RX사업추진실의 첫 성과로, 제조 현장에서 실제 작업을 수행하는 능력을 앞세워 로봇 사업화에 나선다는 구상이다.",
+        "url": "https://www.etnews.com/20261129000031",
+        "source": "전자신문 증권"
+      },
+      {
+        "title": "“외국인만 224조원 판 코스피, 반토막인데 오르긴 할까요”…당국, 증안펀드 승부수",
+        "summary": "기사는 삼성전자와 SK하이닉스가 AI 반도체 특수로 역대급 실적을 냈고 삼성전자는 분기 영업이익 100조원을 기록했음에도 외국인 '팔자'가 이어졌다고 전했다. AI 거품론·피크아웃 우려·고금리가 겹치며 개인 투자자까지 이탈해 반등이 버거운 상황이라는 진단이다.",
+        "url": "https://www.mk.co.kr/news/stock/12220735",
+        "source": "매일경제 증권"
+      },
+      {
+        "title": "\"삼성전자 4만원까지 떨어질 수도\"…전문가 전망 나왔다",
+        "summary": "이주완 인더스트리 애널리스트는 11월 27일 이데일리TV에서 미국 가격 담합 소송이 수년간 이어져 비용이 수백조원대로 불어나면 삼성전자 주가가 5만원대를 거쳐 4만원대까지 내려갈 수 있다고 말했다(이주완 애널리스트). 그는 삼성전자와 SK하이닉스의 저점이 각각 7만원, 200만원 아래로 내려갈 수 있다고 봤으며, 기사에 인용된 노무라증권의 목표주가는 삼성전자 67만원·SK하이닉스 470만원이다(노무라증권).",
+        "url": "https://www.hankyung.com/article/2026112857987",
+        "source": "한국경제 금융"
+      }
+    ],
+    "SK하이닉스": [
+      {
+        "title": "“외국인만 224조원 판 코스피, 반토막인데 오르긴 할까요”…당국, 증안펀드 승부수",
+        "summary": "기사는 SK하이닉스가 삼성전자와 함께 AI 반도체 특수로 역대급 실적을 냈지만 외국인 순매도가 이어졌다고 전했다. AI 거품론과 피크아웃 우려, 고금리가 메모리 대형주 수급을 압박하고 있다는 진단이다.",
+        "url": "https://www.mk.co.kr/news/stock/12220735",
+        "source": "매일경제 증권"
+      }
+    ],
+    "창신메모리": []
+  },
+  "duplicate_counts": {
+    "market": 1,
+    "stock": 2
+  }
+}
