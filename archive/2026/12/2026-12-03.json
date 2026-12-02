@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-03",
+  "news": [
+    {
+      "title": "Claude의 5분 프롬프트 캐시, 코딩 에이전트 요금을 23%까지 끌어올린다",
+      "summary": "Requesty가 30일간 자사 트래픽을 분석한 결과, 만료된 프롬프트 캐시를 다시 쓰는 비용이 Claude 청구액의 23.1%를 차지했고 GPT는 9.3%였다. 차이는 5~30분 사이의 휴지 구간에 집중돼 Claude는 청구액의 15.2%, GPT는 0.8%가 이 구간에서 발생했다. 캐시 읽기 0.05배·쓰기 1.25배 배수는 양쪽이 같아, 원인은 기본 캐시 유지 시간(Claude 5분 vs GPT 30분)의 차이라는 분석이다.",
+      "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache"
+    },
+    {
+      "title": "\"bitter lesson이 AI 팩토리를 먹었다\" — 프런티어 모델에선 간결한 프롬프트가 낫다는 주장",
+      "summary": "Stanislav Zmiev는 프롬프트 엔지니어링·스펙 주도 개발처럼 에이전트 워크플로를 정교하게 쌓아 올리는 방식이 더 강한 프런티어 모델이 나오면 가치를 잃는다고 주장했다. 근거로 추가 지시 없이 돌린 에이전트가 평균 이상 성적을 낸 Dan Luu의 벤치마크, TDD를 지시하면 오히려 성능이 떨어졌다는 Kun Chen의 결과, DeepSWE에서 거의 맨몸 상태의 mini-swe-agent가 Claude Code·Codex CLI와 대등하거나 앞섰다는 사례를 들었다. 다만 이 주장은 프런티어 모델에 한정되며 로컬 모델에는 적용되지 않는다고 단서를 달았다.",
+      "url": "https://zmievsa.org/posts/the-bitter-lesson-ate-your-ai-factory/"
+    },
+    {
+      "title": "Simon Willison: 이미지 모델 대신 '코드로 그리는' AI 일러스트가 더 유용하다",
+      "summary": "Simon Willison은 2026년 말 LLM들이 SVG·HTML/CSS·Canvas·Blender 스크립트·셰이더로 이미지를 코드로 생성할 수 있을 만큼 시각 디자인에 능숙해졌고, 이 방식이 전용 이미지 모델보다 낫다고 주장했다. 코드로 정의된 결과물은 계속 편집할 수 있는 반면 비트맵 이미지 모델은 평면적인 출력과 폰트가 어긋나는 텍스트 같은 결함을 남긴다는 것이다. 그는 Gemini 4 Neon에 단계적으로 프롬프트를 주며 레트로 풍 카카포 보전 포스터를 만든 사례를 들었고, 사실적 사진 작업에는 여전히 전용 이미지 모델이 맞다고 인정했다.",
+      "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/"
+    }
+  ],
+  "claude_updates": [
+    {
+      "category": "모델/API",
+      "title": "Claude Managed Agents, Amazon Bedrock에서 베타 제공",
+      "content": "Amazon Bedrock에서 Claude Managed Agents를 베타로 쓸 수 있게 됐고, AWS가 운영과 과금을 맡으며 접근 제어는 AWS IAM이 담당한다.",
+      "special": false,
+      "id": "rn::2026-12-01::claude-managed-agents-bedrock",
+      "url": "https://platform.claude.com/docs/en/managed-agents/amazon-bedrock"
+    },
+    {
+      "category": "SDK",
+      "title": "anthropic-sdk-python v2.16.0",
+      "content": "Amazon Bedrock의 Claude Managed Agents 지원과 세션 tool runner의 max_concurrent_calls가 추가됐고, bash 툴은 실행 한도가 120초에서 295초로·출력 절단 기준이 30,000자로 바뀌었으며 BashSession() 생성자 인자가 변경돼 BashSession.start()를 써야 한다.",
+      "special": true,
+      "id": "gh::anthropic-sdk-python::v2.16.0",
+      "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.16.0"
+    },
+    {
+      "category": "SDK",
+      "title": "anthropic-sdk-typescript sdk-v1.16.0",
+      "content": "Amazon Bedrock의 Claude Managed Agents 지원과 세션 tool runner의 maxConcurrentCalls가 추가됐고, bash 툴 실행 한도가 295초·출력 절단 기준 30,000자로, 툴 타임아웃이 325초로 조정됐다.",
+      "special": false,
+      "id": "gh::anthropic-sdk-typescript::sdk-v1.16.0",
+      "url": "https://github.com/anthropics/anthropic-sdk-typescript/releases/tag/sdk-v1.16.0"
+    },
+    {
+      "category": "SDK",
+      "title": "anthropic-sdk-typescript bedrock-sdk-v1.2.0",
+      "content": "Bedrock SDK에 Amazon Bedrock용 Claude Managed Agents 지원이 추가됐다.",
+      "special": false,
+      "id": "gh::anthropic-sdk-typescript::bedrock-sdk-v1.2.0",
+      "url": "https://github.com/anthropics/anthropic-sdk-typescript/releases/tag/bedrock-sdk-v1.2.0"
+    },
+    {
+      "category": "제품",
+      "title": "Claude Code v2.1.334",
+      "content": "모델이 25개를 넘을 때 /model에 검색창이 생기고 /config에 Auto-compact 창 크기 행이 추가됐으며, /code-review가 상위 폴더의 REVIEW.md도 따르고 modelPricing에 cacheWrite5m·cacheWrite1h와 Haiku 5.5용 longPrompt 키가 들어갔다.",
+      "special": false,
+      "id": "gh::claude-code::v2.1.334",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.334"
+    },
+    {
+      "category": "제품",
+      "title": "Claude for Apple Watch 출시",
+      "content": "Apple Watch에서 Claude와 음성으로 대화할 수 있게 됐고 Free·Pro·Max·Ultra·Team·Enterprise 전 요금제에서 쓸 수 있으나, Enterprise에서는 기본 꺼져 있고 Claude for Intune에서는 제공되지 않는다.",
+      "special": false,
+      "id": "app::2026-12-01::claude-for-apple-watch",
+      "url": "https://support.claude.com/en/articles/18637277"
+    },
+    {
+      "category": "제품",
+      "title": "월간 recap에 Claude 사용 시간 추정치 추가",
+      "content": "설정의 Reflect 페이지에 있는 월간 recap에서 2026년 11월 22일 이후 날짜에 대해 Claude를 사용한 시간 추정치를 확인할 수 있다.",
+      "special": false,
+      "id": "app::2026-12-01::time-spent-in-your-monthly-recap",
+      "url": "https://support.claude.com/en/articles/15672559-see-your-monthly-recap"
+    }
+  ],
+  "specials": [
+    "anthropic-sdk-python v2.16.0"
+  ],
+  "duplicate_counts": {
+    "news": 0,
+    "claude": 0
+  }
+}
