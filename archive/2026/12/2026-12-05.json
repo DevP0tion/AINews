@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-05",
+  "news": [
+    {
+      "title": "DDMD-V: 이산 diffusion 영상 생성을 1-step 생성기로 증류",
+      "summary": "이산(discrete) diffusion 영상 생성은 품질 확보를 위해 수십 단계의 반복 보정이 필요해 저지연 활용이 어려웠다. 연구진은 uniform discrete diffusion 영상 생성에 대한 최초의 one-step distillation 프레임워크 DDMD-V를 제시하고, teacher의 corruption path 상에서 student가 만든 중간 상태를 쓰는 on-policy distribution matching과 FSQ 임베딩 공간의 시공간 adversarial regularization을 결합했다. URSA-1.7B에서 증류한 student 모델 Mei는 49프레임 320×512 영상(이산 토큰 33,280개)을 한 번의 forward pass로 생성하며, VBench Total 82.25로 50-step teacher(81.75)와 대등하고 NFE는 100에서 1로 줄었다(H200 1장, BF16에서 초당 50프레임 이상).",
+      "url": "https://arxiv.org/abs/2612.06298v1"
+    },
+    {
+      "title": "OpenAI, \"smooth 4차원 Poincaré 추측 반증\" 프리프린트 공개",
+      "summary": "OpenAI가 `openai/math` 저장소의 OpenAI Math Release 프리프린트로, smooth 4차원 Poincaré 추측을 반증한다고 주장하는 smooth homotopy 4-sphere 구성을 공개했다. 방향이 반대인 평행 토러스 쌍으로 만든 곡면이 rational skein lasagna module에서 선형독립인 클래스를 이루고, framed Khovanov homology의 gluing theory를 써서 각 예시의 모든 handle decomposition에 1-handle과 3-handle이 모두 필요함을 보인다는 내용이다. 저자는 개인이 아니라 \"OpenAI\"로만 표기돼 있고, 페이지에는 AI가 어떤 역할을 했는지와 피어리뷰 여부가 적혀 있지 않다.",
+      "url": "https://github.com/openai/math/tree/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026"
+    },
+    {
+      "title": "IEEE Spectrum 기고: \"Claude가 오래된 jailbreak 익스플로잇에 여전히 뚫린다\"",
+      "summary": "독립 보안 연구자 David Kuszmar가 IEEE Spectrum 기고에서, CMU SEI CERT 협업으로 찾은 LLM jailbreak 기법 7종 가운데 Claude가 취약했던 2종을 Anthropic이 \"resolved\"로 처리했으나, Anthropic IPO 며칠 전 그중 'Inception'을 같은 프롬프트로 다시 시도했을 때 여전히 작동했다고 주장했다. 그는 자신의 제보에 Anthropic User Safety팀·홍보실이 답하지 않았다고 밝혔다. 기고자 본인의 주장과 추론에 기반한 글이며 Anthropic의 반박·확인은 실려 있지 않다.",
+      "url": "https://spectrum.ieee.org/anthropic-ipo-security"
+    }
+  ],
+  "claude_updates": [
+    {
+      "category": "생태계",
+      "title": "Measuring model capabilities for pacing the frontier",
+      "content": "Anthropic 공동창업자 Jared Kaplan이 OpenAI의 pretraining loss 기반 프런티어 개발 속도 조절 제안에 대해, loss는 RL로 얻는 성능 향상을 반영하지 못하고 통상적 학습 선택으로 조작될 수 있다며 전반적 capability 지표·모니터 회피 테스트·AI의 AI 연구 가속도 측정을 함께 쓰자고 제안했다.",
+      "special": false,
+      "id": "news::https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+      "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+    },
+    {
+      "category": "제품",
+      "title": "Inference hooks의 File checks 베타 (Claude Enterprise)",
+      "content": "Claude Enterprise 조직을 대상으로 Inference hooks의 File checks가 베타로 열려, 자체 AI 보안 서버가 claude.ai에 업로드되는 파일을 저장 전에 허용/거부할 수 있다.",
+      "special": false,
+      "id": "rn::2026-12-04::inference-hooks-file-checks",
+      "url": "https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks"
+    },
+    {
+      "category": "제품",
+      "title": "Claude Code v2.1.337",
+      "content": "터미널에서 `git@`·`https://`·`owner/repo` 주소로 바로 설치하는 `/plugin install <git address>`, mod용 pane 스크롤·picture card, Desktop·cloud·Remote Control 세션의 스킬 \"Run in background\"가 추가되고 compaction 후 git 브랜치 유실·대용량 diff 멈춤 등 다수 버그가 수정됐다.",
+      "special": false,
+      "id": "gh::claude-code::v2.1.337",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.337"
+    }
+  ],
+  "specials": [],
+  "duplicate_counts": {
+    "news": 0,
+    "claude": 3
+  }
+}
