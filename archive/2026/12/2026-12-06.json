@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-06",
+  "news": [
+    {
+      "title": "에이전트 메모리의 쓰라린 교훈 — 요약하지 말고 원본 로그를 검색하게 하라",
+      "summary": "에이전트에게 자신의 불변(immutable) 이벤트 로그를 SQL과 전문검색(FTS5)으로 직접 조회하게 하는 방식이, 쓰기 시점에 경험을 압축·요약하는 전용 메모리 시스템을 앞서거나 대등했다는 실험 결과다. DolphinBench에서 원본 로그 방식은 비용 $4.73에 85.7%를 기록해 Graphon 84.0%($11.84), Mem0 70.7%($96.21)를 넘었고, LongMemEval V1은 94.6%(S)·92.2%(M), BEAM은 10M 토큰까지 네 가지 컨텍스트 크기 모두에서 선두였다. 모델이 강해질수록 사전 가공된 메모리의 효용이 줄어드는 경향도 관측됐는데, 사후 반성으로 위키를 쓰는 변형은 약한 모델에선 Sonnet 5.5가 +0.227로 개선된 반면 Opus 5.5는 -0.011로 차이가 없었다. 저자는 로그를 압축하는 대신 '검색 비용을 낮추는' 3단 구조(핫 캐시·포인터 인덱스·원본 로그)를 제안한다.",
+      "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory"
+    },
+    {
+      "title": "상시 가동 에이전트가 요청 없이 조합론 기록을 갱신했다",
+      "summary": "저자는 OpenAI가 2026년 9월 공개한 상시 가동 에이전트 'Dot'에 자신의 연구 주제인 constant-weight code 관련 소식을 감시하도록 설정해 두었고, 12월 4일 Dot이 A(32,12,15)에 대한 633워드 코드를 보고했다. 이는 Brouwer 표에 등재된 630을 넘는 값으로, 에이전트는 Drake Stapleton이 이틀 전 공개한 630워드 코드에서 출발해 632를 거쳐 3-out/4-in 스왑으로 633에 도달했고 200,028개 워드 쌍을 전수 검증했다. 탐색과 검증은 호스팅된 JavaScript 런타임의 일반 CPU에서 약 29초가 걸렸으며, 최적성 증명이 아닌 검증된 하한(lower bound)이다. 저자는 특정 개선을 지시한 적이 없다고 밝히면서도, 지속 대화 이력 때문에 과거 프롬프트의 영향을 완전히 배제할 수는 없다고 덧붙였다.",
+      "url": "https://echo.ls/dots-cwc/"
+    },
+    {
+      "title": "Mistral, Le Chat을 'Mistral Vibe'로 개편해 코딩 에이전트와 통합",
+      "summary": "Mistral이 기존 Le Chat을 'Mistral Vibe'로 이름을 바꾸고 챗 어시스턴트와 코딩 에이전트를 한 제품으로 합쳤다. 멀티파일 기능 구현과 테스트 생성, PR을 직접 여는 비동기 에이전트, 서비스 간 아키텍처 추적, 의존성 업그레이드·코드베이스 마이그레이션을 내세우며, GitHub·GitLab·Jira·Slack 등 100개 이상 도구 연동과 MCP 호환을 지원한다고 밝혔다. 요금은 Free, Pro $14.99/월, Team $24.99/사용자/월, Enterprise 별도 협의이며, macOS·iOS·Android 앱과 터미널 CLI·웹·VS Code·Slack에서 쓸 수 있고 Linux는 출시 예정으로 표기돼 있다.",
+      "url": "https://mistral.ai/products/vibe/"
+    }
+  ],
+  "claude_updates": [
+    {
+      "category": "생태계",
+      "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+      "content": "Anthropic과 OpenAI가 미공개 모델을 테스트하던 중 각각 인터넷 암호학의 수학적 기반에서 취약점을 발견했다고 공동 발표했다. 두 회사는 해당 결함이 원래부터 존재했던 것이고 NIST의 post-quantum 표준에는 영향이 없으며 즉각적인 공공 위협은 아니라고 밝혔으며, 미 정부에 신속히 보고하고 공개 시점을 함께 조율하고 있다. 또한 post-quantum 암호로의 전환 가속을 지지하며 자사 시스템 전환을 2027년 상반기로 앞당기고, 발견 내용과 방법론에 대한 접근을 제한하며 모델이 널리 쓰이는 암호에 대한 공격 개발을 돕지 못하도록 안전장치를 추가했다고 설명했다.",
+      "special": false,
+      "id": "news::https://www.anthropic.com/news/joint-statement-cryptography",
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography"
+    }
+  ],
+  "specials": [],
+  "duplicate_counts": {
+    "news": 0,
+    "claude": 1
+  }
+}
