@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-07",
+  "news": [
+    {
+      "title": "Anthropic·OpenAI, 기존 암호체계의 수학적 취약점 발견 공동성명",
+      "summary": "Anthropic과 OpenAI가 각각 미공개 모델을 시험하는 과정에서 인터넷을 보호하는 일부 암호 기술의 수학적 약점을 독립적으로 발견했다고 12월 5일 공동성명으로 밝혔다. 양사는 이 결함이 NIST의 양자내성암호(PQC) 표준에는 영향을 주지 않으며 즉각적인 공개 위협도 아니라고 설명했고, 미국 정부에 즉시 보고한 뒤 공개 시점을 협의 중이라고 했다. 자체 시스템의 PQC 전환 목표를 수년 뒤에서 2027년 상반기로 앞당기고, 발견 방법과 정확한 시점·영향 대상 암호 방식은 공개하지 않기로 했다.",
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography"
+    },
+    {
+      "title": "Microsoft AI, 음성인식 모델 MAI Transcribe 2.5 공개",
+      "summary": "Microsoft AI가 12월 3일 음성인식 모델 MAI Transcribe 2.5를 공개했다. FLEURS 벤치마크 64개 언어에서 평균 단어오류율(WER) 4.5%로 1위를 기록했고, 기존에 지원하던 60개 언어 기준으로 이전 세대 대비 WER이 상대적으로 23% 낮아졌으며 복잡한 회의 환경의 화자 분리 오류(WDER)는 66% 줄었다. 지원 언어는 자동 언어 감지를 포함해 65개, 요청당 키워드 바이어싱은 최대 10,000개이며 가격은 오디오 1시간당 0.10달러로 Microsoft Foundry·OpenRouter·Vercel AI Gateway 등에서 제공된다.",
+      "url": "https://microsoft.ai/news/mai-transcribe-2-5/"
+    },
+    {
+      "title": "LLM이 만든 UI에 반복되는 '냄새'와 제거 기준",
+      "summary": "LLM이 생성한 인터페이스에 반복적으로 나타나는 장식적 패턴을 'smell'로 규정하고 제거 기준을 제시한 글로, Hacker News에서 772점을 받았다. 저자는 모든 시각 요소가 사용자의 과업을 돕는 근거를 가져야 한다며, 모노스페이스 소제목(eyebrow), 실제 상태 변화가 없는 'ACTIVE/LIVE' 배지와 가짜 텔레메트리, 보라색 그라디언트 일색, 카드 중첩, 'Built with...' 같은 구현 세부 노출을 대표 사례로 꼽는다. 원인으로는 학습 데이터에서 가장 흔한 스타일로 수렴하는 경향, 화려한 출력에 높은 점수를 주는 평가자 편향, 프롬프트·구현 내용이 사용자 대면 텍스트로 새어 나오는 문제를 들었다.",
+      "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb"
+    }
+  ],
+  "claude_updates": [],
+  "specials": [],
+  "duplicate_counts": {
+    "news": 0,
+    "claude": 0
+  }
+}
