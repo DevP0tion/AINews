@@ -98,6 +98,7 @@
     "https://arxiv.org/abs/2611.41906v1",
     "https://arxiv.org/abs/2612.06298v1",
     "https://arxiv.org/abs/2612.06311v1",
+    "https://arxiv.org/abs/2612.10927v1",
     "https://authorsguild.org/news/ag-v-openai-top-execs-knew-mass-book-piracy-was-illegal",
     "https://aws.amazon.com/bedrock/openai",
     "https://betterdatacenterproject.com/2026/11/16/how-ai-is-powered-a-breakdown-of-byop-and-grid-power",
@@ -414,6 +415,7 @@
     "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf",
     "https://vcresearch.berkeley.edu/news/using-ai-just-10-minutes-erodes-your-ability-persist-hard-things",
     "https://vectoral.com/blog/who-are-the-token-brokers",
+    "https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html",
     "https://vllm.ai/blog/2026-06-29-micro-agent-frontier-models",
     "https://vllm.ai/blog/2026-08-23-speculative-decoding-amd-gpus",
     "https://webkit.org/blog/18136/introducing-the-safari-mcp-server-for-web-developers",
@@ -540,6 +542,7 @@
     "https://xusheng.dev/posts/windows-coding-agent-telemetry",
     "https://z.ai/blog/glm-5.4",
     "https://zed.dev/blog/parallel-agents",
+    "https://zhoujingyu.com/nedo",
     "https://zmievsa.org/posts/the-bitter-lesson-ate-your-ai-factory"
   ]
 }

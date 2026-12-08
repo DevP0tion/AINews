@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-08",
+  "news": [
+    {
+      "title": "NeDO: 천 시뮬레이션을 위한 학습형 반복 solver",
+      "summary": "다롄이공대와 NVIDIA 연구진이 천(cloth) 시뮬레이션용 학습형 반복 solver 'NeDO'를 공개했다. 교사 solver나 시뮬레이션 데이터 없이 implicit Euler incremental potential 자체를 학습 손실로 쓰는 완전 비지도 방식이며, 파라미터는 약 110K로 RTX 4090 한 장에서 98분 학습으로 끝난다. 같은 벽시계 시간 기준 잔차가 VBD보다 두 자릿수, Newton보다 네 자릿수 낮았고 삼각형 45.4K짜리 2겹 의상 장면에서 5 iteration 시 64.98 FPS에 자기·층간·신체 관통이 0건으로 보고됐다(20 iteration은 28.40 FPS).",
+      "url": "https://zhoujingyu.com/nedo/"
+    },
+    {
+      "title": "Vitalik Buterin, AI가 찾아낸 sub-n-log-n 정수 곱셈 알고리즘 해설",
+      "summary": "Vitalik Buterin이 AI가 발견한 sub-n-log-n 정수 곱셈 알고리즘 프리프린트(OpenAI math 저장소 공개)를 단계별로 해설했다. FFT 기반 O(n·log(n)^(1+ε)) 구조는 유지하되 서로 다른 소수들의 곱을 변환 폭으로 쓰고, 소수별 변환은 Rader's algorithm으로 처리하며 butterfly를 k차원 Walsh 변환으로 병렬화해 Walsh 연산량을 n·log(n)보다 약간 낮춘다. 글쓴이는 이런 AI 발견 결과 대부분이 'galactic'(상수 인자가 너무 커서 실용 크기에서는 이득이 없음)이라고 지적하며, 목적은 알고리즘 활용이 아니라 AI가 어떤 종류의 알고리즘을 만들어내고 galacticness가 어디서 오는지를 이해하는 것이라고 밝혔다.",
+      "url": "https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html"
+    },
+    {
+      "title": "Muon의 stale momentum — 사전학습 데이터 전환 시점의 망각 문제와 무비용 처방",
+      "summary": "단계적 사전학습에서 데이터 혼합이 바뀔 때 Muon optimizer의 momentum이 이전 혼합을 계속 반영하는 문제를 분석한 프리프린트다. width 2048에서 web→Python 전환 10 step 후 stale momentum의 입력 비중은 약 1/3로 줄지만 업데이트에는 업데이트 전체 norm만큼 영향을 미치며, 저자들은 원인을 유한 Newton-Schulz 반복에서 orthogonalization 응답이 포화되는 데 있다고 설명한다. 전환 지점에서 Muon의 matrix momentum만 비우는 무비용 처방으로 종료 시점 web loss가 토큰당 약 0.13 nats 낮아지고 code loss는 손해가 없었으며, 360M~7B 공개 체크포인트에서 재현됐다고 보고했다(전환 지점 자동 탐지는 실패해 알려진 경계에서만 적용 가능).",
+      "url": "https://arxiv.org/abs/2612.10927v1"
+    }
+  ],
+  "claude_updates": [
+    {
+      "category": "SDK",
+      "title": "anthropic-sdk-python v2.18.0 — beta user profiles 필드 제거 및 policy attestations 추가",
+      "content": "beta user profiles 리소스에 policy_attestations와 eligibility list 메서드가 추가된 대신 trust_grants·external_id·external_user_onboarded_at가 제거돼 programs·external_user_details.reference_id·onboarded_at로 옮겨야 하며, 민감 값 repr() 마스킹과 pydantic v1 스트림 crash 수정 등도 포함됐다.",
+      "special": true,
+      "id": "gh::anthropic-sdk-python::v2.18.0",
+      "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.18.0"
+    },
+    {
+      "category": "SDK",
+      "title": "anthropic-sdk-typescript sdk-v1.18.0 — 동일한 beta user profiles 변경 반영",
+      "content": "Python SDK와 같은 beta user profiles 변경(trust_grants·external_id 제거, policy attestations·eligibility list 추가)을 반영했고, Cloudflare Workers와 Bun 1.3에서 중간에 끊긴 연결을 런타임 오류 대신 APIConnectionError로 올려 재시도하도록 고쳤다.",
+      "special": true,
+      "id": "gh::anthropic-sdk-typescript::sdk-v1.18.0",
+      "url": "https://github.com/anthropics/anthropic-sdk-typescript/releases/tag/sdk-v1.18.0"
+    },
+    {
+      "category": "제품",
+      "title": "Claude Code v2.1.339 — Bedrock·Vertex·Foundry에 Haiku 5.5, Code Mode 기능 추가",
+      "content": "Bedrock·Vertex·Foundry의 `/model`에 Haiku 5.5가 추가되고 Code Mode에 Remote Control·`/background`·`/fork`가 들어갔으며, 세션이 다른 계정·조직에서 이어질 때의 확인 프롬프트와 auto mode 내장 안전 검사 종료 예고 경고가 추가됐고 worktree가 잘못 삭제되던 문제와 CRLF/LF 혼용 파일에서 Edit가 줄바꿈을 모두 바꾸던 버그가 수정됐다.",
+      "special": false,
+      "id": "gh::claude-code::v2.1.339",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339"
+    },
+    {
+      "category": "생태계",
+      "title": "Can coding agents accelerate social science?",
+      "content": "정량 사회과학자 400명에게 Claude Code를 2개월 무료 제공한 6개월 RCT에서 데이터 정제·분석·robustness check 활용이 늘고 착수한 실증 프로젝트가 약 14% 많아졌지만, 대조군 560명과 비교해 논문 제출·공개 수나 LLM 평가 품질에서는 유의한 차이가 나타나지 않았다.",
+      "special": false,
+      "id": "news::https://www.anthropic.com/research/social-science-rct",
+      "url": "https://www.anthropic.com/research/social-science-rct"
+    },
+    {
+      "category": "SDK",
+      "title": "anthropic-sdk-typescript google-cloud-sdk-v1.1.5 — 토큰 요청 연결 끊김 오류 정리",
+      "content": "Google 액세스 토큰 요청 중 연결이 끊길 때 google-auth-library의 GaxiosError 대신 원인(cause)을 담은 APIConnectionError를 발생시키도록 수정했다.",
+      "special": false,
+      "id": "gh::anthropic-sdk-typescript::google-cloud-sdk-v1.1.5",
+      "url": "https://github.com/anthropics/anthropic-sdk-typescript/releases/tag/google-cloud-sdk-v1.1.5"
+    }
+  ],
+  "specials": [
+    "anthropic-sdk-python v2.18.0 — beta user profiles 필드 제거 및 policy attestations 추가",
+    "anthropic-sdk-typescript sdk-v1.18.0 — 동일한 beta user profiles 변경 반영"
+  ],
+  "duplicate_counts": {
+    "news": 0,
+    "claude": 0
+  }
+}
