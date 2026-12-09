@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-09",
+  "news": [
+    {
+      "title": "로컬 LLM으로 실제 개발이 가능한가 — Qwen4 35B vs 클라우드 모델 실측 비교",
+      "summary": "개발자 Mikael이 로컬 모델 Qwen4 35B A3B(프롬프트당 약 30억 파라미터 활성화)와 클라우드 모델(GPT Terra 6.1)에 프런트엔드·백엔드가 모두 걸린 동일한 실무 과제를 맡겨 비교한 기록이다. 계획 수립 시간은 4분30초 대 5분으로 비슷했지만 구현은 89분 대 58분, 사람이 개입한 수정 횟수는 10회 대 4회였고 로컬 모델 결과물에서는 보안 관련 지적 2건이 나왔다. 저자는 로컬 모델이 명시되지 않은 요구사항을 추론하는 데 약하다고 보고, 계획은 클라우드 모델·구현은 로컬 모델에 맡기는 하이브리드로 토큰 지출을 약 80% 줄일 수 있다고 추정했다.",
+      "url": "https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/"
+    },
+    {
+      "title": "Noise Schedule Tuning for Flow Matching — schedule 튜닝을 통계적 학습 문제로 정식화",
+      "summary": "Flow matching은 가우시안 분포를 ODE로 변환해 데이터를 생성하며, 그 경로를 정하는 noise schedule이 성능을 크게 좌우한다. 이 논문은 schedule을 고정하지 않고 모델을 먼저 학습한 뒤 별도의 튜닝 데이터로 schedule을 고르는 'train and tune' 절차를 처음으로 통계적 학습 문제로 정식화하고, near-optimal schedule을 얻는 데 필요한 튜닝 데이터 양의 sample complexity 상한을 제시했다. RKHS 분석·대수기하·통계적 학습이론을 동원한 이론 논문으로 실험 결과는 포함하지 않는다.",
+      "url": "https://arxiv.org/abs/2612.13634v1"
+    },
+    {
+      "title": "Donald Knuth의 크리스마스 강연 \"Claude and The Art of Computer Programming\" 참관기",
+      "summary": "Knuth가 연례 크리스마스 강연에서 자신의 LLM 경험을 풀어놓은 내용을 청중 한 명이 정리한 글이다. 2026년 5월경부터 LLM이 생성한 The Art of Computer Programming 오류 신고가 한 통에 91건, 200건 넘게 쏟아져 들어와 집필을 이어가기 위해 2.56달러 현상금 제도를 중단했고, 각 장 끝의 '향후 연구' 문제에 LLM이 답을 보내오거나 AI 에이전트가 더 근본적인 오류를 찾아낸 사례도 소개했다. 필자는 강연의 분위기를 유희와 당혹, 씁쓸함이 섞인 것으로 묘사했다.",
+      "url": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end"
+    }
+  ],
+  "claude_updates": [
+    {
+      "category": "제품",
+      "title": "Centralized Management 정식 출시(베타 종료)",
+      "content": "상위 조직이 등록되고 Claude Enterprise 조직을 포함하면 admin.claude.com에서 모든 하위 조직에 통용되는 Admin API 키를 만들 수 있게 되었고, claude.ai·Claude Console에서 새로 만드는 Admin API 키는 단일 조직만 적용된다(기존 키의 권한은 유지).",
+      "special": true,
+      "id": "rn::2026-12-08::centralized-management",
+      "url": "https://platform.claude.com/docs/en/manage-claude/admin-api-keys#keys-under-centralized-management"
+    },
+    {
+      "category": "모델/API",
+      "title": "Claude Managed Agents용 workload authorization grants 베타",
+      "content": "Claude API의 Managed Agents가 저장할 시크릿 없이 에이전트 자신의 신원으로 OAuth 보호 MCP 서버를 호출할 수 있는 workload authorization grants가 베타로 공개됐다(이용은 별도 신청).",
+      "special": false,
+      "id": "rn::2026-12-08::workload-authorization-grants",
+      "url": "https://platform.claude.com/docs/en/managed-agents/workload-authorization-grants"
+    },
+    {
+      "category": "모델/API",
+      "title": "단일 조직 제한 Compliance API 키의 Activity Feed 조회 범위 확대",
+      "content": "하나의 조직으로 제한된 Compliance API 키가 로그인·로그아웃과 상위 조직 보안 설정 변경 활동까지 읽을 수 있게 되며(상위 조직에 순차 적용), 한 페이지가 `limit`보다 적은 활동을 담을 수 있으므로 `has_more`가 `false`가 될 때까지 페이징해야 한다.",
+      "special": false,
+      "id": "rn::2026-12-08::compliance-activity-feed",
+      "url": "https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed"
+    },
+    {
+      "category": "제품",
+      "title": "Claude Code v2.1.340",
+      "content": "managed settings에 조직 단위로 effort level을 고정하는 `lockedEffortLevel`과 Vertex AI 조직용 `/login` Google 로그인, 게이트웨이용 `managed.require_loaded_settings`가 추가됐고, Apple Silicon 맥의 x64 Linux 컨테이너 크래시·세션 재개 시 메시지 누락·MCP 도구 응답 지연 관련 버그 등이 수정됐다.",
+      "special": false,
+      "id": "gh::claude-code::v2.1.340",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.340"
+    },
+    {
+      "category": "생태계",
+      "title": "A new dwarf planet, hidden in public data",
+      "content": "한 천체물리 연구자가 Claude에게 TESS·Pan-STARRS·ZTF 등 공개 망원경 아카이브 탐색을 맡겨 약 5시간 만에 지름 700~900km로 추정되는 왜행성 후보를 찾아낸 과정을 정리한 글로, MIT 팀이 같은 천체를 독자적으로 발견해 양측 데이터를 합친 공동 논문으로 이어졌다.",
+      "special": false,
+      "id": "news::https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
+      "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data"
+    }
+  ],
+  "specials": [
+    "Centralized Management 정식 출시(베타 종료)"
+  ],
+  "duplicate_counts": {
+    "news": 0,
+    "claude": 0
+  }
+}
