@@ -1,0 +1,143 @@
+{
+  "date": "2026-12-10",
+  "news": [
+    {
+      "title": "Theta — 신경망 가중치 자체를 학습한 첫 foundation model",
+      "summary": "Weight Space Labs가 신경망 가중치를 직접 학습한 첫 foundation model 'Theta'를 공개했다. Hugging Face의 320만여 모델에서 추린 open-weight 모델 5만 개(약 170B weight token, token 1개 = 가중치 256개)로 3B 파라미터 transformer autoencoder를 비지도 학습시켜, 가중치를 128차원 latent로 2배 압축하고 다시 동작하는 가중치로 복원한다. 처음 보는 네트워크를 모델별 median R² 0.87로 재구성했고, CIFAR-10 CNN을 latent 공간에서 최적화하면 가중치에 Adam을 적용할 때보다 약 2.8배 적은 스텝(median 2,822 대 7,934)으로 테스트 정확도 66%에 도달했다.",
+      "url": "https://weightspacelabs.ai/theta/"
+    },
+    {
+      "title": "영국 AISI, 신규 사이버 레인지에서 Kimi K3.1 Pro와 Claude Mythos 5 비교",
+      "summary": "영국 AI Security Institute(AISI)가 새로 구축한 사이버 레인지 3종에서 open-weight 모델 Kimi K3.1 Pro(Moonshot AI)와 closed-weight Claude Mythos 5(Anthropic)를 평가했다. 23단계 모의 사내망 'Doing Life'에서 Kimi는 10회 중 3회, Mythos 5는 2회 완주했고 평균 도달 단계는 각각 20/23과 19/23이었으며, 가장 어렵게 설계한 'Zero Energy'는 양쪽 모두 각 12회 시도에서 완주하지 못했다. Kimi는 과제를 전혀 거부하지 않았고 AISI는 jailbreak·모델 수정을 하지 않았다. AISI는 open-weight 모델의 지연을 지난 7월 기준 4~7개월로 추정했으며(2025년 대부분 기간에는 6~10개월), 레인지에 능동 방어자와 클라우드 서비스가 없고 시도 횟수가 10~12회라 모델 간 작은 차이는 배제할 수 없다고 한계를 밝혔다.",
+      "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges"
+    },
+    {
+      "title": "π²-Flow — diffusion few-step distillation에서 teacher 신뢰도 문제를 커리큘럼으로 해결",
+      "summary": "연구진이 diffusion 모델의 few-step distillation 기법 π-Flow가 DMD에 품질로 밀리는 원인을 teacher의 state-dependent reliability, 즉 teacher가 자기 trajectory 근처에서만 신뢰할 수 있다는 점에서 찾고 개선안 π²-Flow를 제시했다. 4 NFE student를 질의 jump 길이를 짧은 쪽에서 긴 쪽으로 늘려가는 커리큘럼으로 on-policy 학습한 뒤, 고정된 4 NFE 정책의 소수 trajectory를 모방하도록 1~2 NFE student로 다시 distill해 낮은 스텝 수에서 긴 jump 이후 teacher를 질의하는 상황을 피한다. 저자들은 Qwen-Image와 Wan2.1(1.3B·14B)에서 기존 π-Flow 계열을 앞서고 4·2 NFE(Qwen-Image는 1 NFE)에서 DMD와의 품질 격차를 좁히면서 샘플 다양성은 더 높았다고 밝혔으며, abstract에는 구체적 수치가 제시되지 않았다.",
+      "url": "https://arxiv.org/abs/2612.15428v1"
+    }
+  ],
+  "claude_updates": [
+    {
+      "category": "모델/API",
+      "title": "Messages API에 async tools 출시",
+      "content": "느린 tool 호출에 `status`가 `\"running\"`인 `tool_result` 블록으로 즉시 응답하고 결과가 준비되면 나중에 전달할 수 있으며, `tools`에 새 wait tool을 선언하면 Claude가 결과를 기다릴 때 이를 호출한다.",
+      "special": true,
+      "id": "rn::2026-12-09::async-tools",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools"
+    },
+    {
+      "category": "모델/API",
+      "title": "Claude Console API 키의 telemetry destination 권한 축소",
+      "content": "Admin API 키를 포함한 Claude Console API 키는 이제 telemetry destination을 조회·테스트만 할 수 있고, 추가·변경·비활성화·삭제는 Console이나 admin으로 로그인한 `ant` CLI, 또는 서비스 계정의 `org:admin` 토큰으로만 가능하다.",
+      "special": true,
+      "id": "rn::2026-12-09::telemetry-destinations",
+      "url": "https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#admin-api-and-cli"
+    },
+    {
+      "category": "제품",
+      "title": "Compliance API의 security posture 정식 출시",
+      "content": "Claude Enterprise 조직을 대상으로 Compliance API의 security posture 기능이 beta를 벗어나 정식 제공된다.",
+      "special": true,
+      "id": "rn::2026-12-09::security-posture",
+      "url": "https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/overview"
+    },
+    {
+      "category": "모델/API",
+      "title": "Claude Managed Agents의 custom tool에 permission policy 추가",
+      "content": "custom tool에 `auto`(서버가 호출마다 검사)나 `always_ask`(직접 승인) 정책을 지정할 수 있고, 정책이 없는 custom tool에는 API 응답이 `always_allow`를 표시하므로 다음 `ant apply` 전에 `ant` CLI를 업데이트해야 한다.",
+      "special": false,
+      "id": "rn::2026-12-09::permission-policies-custom-tools",
+      "url": "https://platform.claude.com/docs/en/managed-agents/permission-policies#custom-tools"
+    },
+    {
+      "category": "모델/API",
+      "title": "Claude Managed Agents에 async tools beta 출시",
+      "content": "세션 생성 시 `async_tools`를 `{\"type\": \"enabled\"}`로 설정하면 tool 호출이 진행되는 동안에도 agent가 작업을 계속하며 메시지에 응답할 수 있다(클라이언트의 tool 응답 방식이 바뀜).",
+      "special": false,
+      "id": "rn::2026-12-09::async-tools-managed-agents",
+      "url": "https://platform.claude.com/docs/en/managed-agents/async-tools"
+    },
+    {
+      "category": "모델/API",
+      "title": "Admin API로 IP allowlist 조회·교체 (beta)",
+      "content": "Claude Console 또는 Claude Enterprise(claude.ai) 조직의 IP allowlist를 Admin API로 읽고 교체할 수 있게 됐으며, 전용 자격증명과 beta 헤더가 필요하다.",
+      "special": false,
+      "id": "rn::2026-12-09::ip-allowlist",
+      "url": "https://platform.claude.com/docs/en/manage-claude/ip-allowlist-api"
+    },
+    {
+      "category": "모델/API",
+      "title": "self-hosted Claude Managed Agents에서 agent 일시정지 지원",
+      "content": "요청 한 번으로 agent의 실행 중인 세션을 중단하고 unpause 전까지 새 작업을 거부할 수 있으며, 일부 작업은 일시정지 중에도 계속될 수 있다.",
+      "special": false,
+      "id": "rn::2026-12-09::pause-an-agent",
+      "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/pause-an-agent"
+    },
+    {
+      "category": "모델/API",
+      "title": "self-hosted Managed Agents에 workload authorization grants beta 추가",
+      "content": "agent identity의 일부로, 직접 토큰을 넣는 대신 서버가 각 agent용 OAuth access token을 발급받아 authorization server가 보호하는 MCP 서버를 호출할 수 있다.",
+      "special": false,
+      "id": "rn::2026-12-09::workload-authorization-grants",
+      "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/workload-authorization-grants"
+    },
+    {
+      "category": "모델/API",
+      "title": "Compliance Access Key로 connector 조회 가능 (beta)",
+      "content": "`read:compliance_org_data` 스코프를 가진 Compliance Access Key가 Admin API의 Connectors API로 조직의 connector와 connector request를 읽을 수 있고, Enterprise Admin API 키의 승인·거부·차단은 Activity Feed에 기록된다.",
+      "special": false,
+      "id": "rn::2026-12-09::connectors-api",
+      "url": "https://platform.claude.com/docs/en/manage-claude/compliance-org-data#read-connectors-and-connector-requests"
+    },
+    {
+      "category": "모델/API",
+      "title": "Compliance API Activity Feed에 Microsoft Purview 민감도 레이블 표시",
+      "content": "구성원이 채팅·프로젝트에 업로드한 파일의 MIP 레이블이 Activity Feed에 표시되고 파일 메타데이터·채팅 메시지 엔드포인트에서도 반환되며, Claude Enterprise 조직 대상 beta다.",
+      "special": false,
+      "id": "rn::2026-12-09::mip-labels",
+      "url": "https://platform.claude.com/docs/en/manage-claude/compliance-content-data#sensitivity-labels"
+    },
+    {
+      "category": "제품",
+      "title": "Claude Code v2.1.341",
+      "content": "게이트웨이용 단기 토큰을 HTTP 헤더로 붙이는 `customHeadersHelper` 설정이 추가되고, 이미지가 대화에서 누락되던 문제, 대용량 이미지가 많은 대화의 compaction 실패, 예약 작업이 여러 세션에서 동시에 실행되던 문제, 대용량 파일 반복 편집 시 메모리가 1GB 이상 증가하던 문제 등 다수 버그가 수정됐다.",
+      "special": false,
+      "id": "gh::claude-code::v2.1.341",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.341"
+    },
+    {
+      "category": "SDK",
+      "title": "anthropic-sdk-python v2.19.0",
+      "content": "async tools와 Managed Agents custom tool 정책(tool result의 `status`, `wait_20261101` tool, `capabilities.async_tools`, `permission_policy`)이 추가되고, 서로 다른 갱신 시점의 AWS 임시 자격증명이 섞여 서명되던 Bedrock 403 오류가 수정됐으며 무응답 스트림의 타임아웃이 10분에서 5분으로 짧아졌다.",
+      "special": false,
+      "id": "gh::anthropic-sdk-python::v2.19.0",
+      "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.19.0"
+    },
+    {
+      "category": "SDK",
+      "title": "anthropic-sdk-typescript sdk-v1.19.0",
+      "content": "async tools와 Managed Agents custom tool 정책, Admin API의 Connectors·IP allowlist 지원이 추가되고, 5분간 데이터가 없는 스트림을 종료하는 `streamIdleTimeout`이 도입됐으며 은퇴한 Claude Mythos Preview 모델이 제거됐다.",
+      "special": false,
+      "id": "gh::anthropic-sdk-typescript::sdk-v1.19.0",
+      "url": "https://github.com/anthropics/anthropic-sdk-typescript/releases/tag/sdk-v1.19.0"
+    },
+    {
+      "category": "생태계",
+      "title": "The political economy of multi-agent governance",
+      "content": "Anthropic 연구진이 공유지의 비극, 규칙 과잉, 조정 실패, 정보 폭포, 무임승차 등 정치경제학의 집단 실패 다섯 가지를 자사 multi-agent 시스템에서 점검해 네 가지를 관찰했고, 통제 실험에서는 금전적 보상이나 peer sanction 같은 인센티브 방식보다 agent에게 구체적으로 지시하는 방식이 가장 효과적이었다고 보고했다.",
+      "special": false,
+      "id": "news::https://www.anthropic.com/research/multi-agent-governance",
+      "url": "https://www.anthropic.com/research/multi-agent-governance"
+    }
+  ],
+  "specials": [
+    "Messages API에 async tools 출시",
+    "Claude Console API 키의 telemetry destination 권한 축소",
+    "Compliance API의 security posture 정식 출시"
+  ],
+  "duplicate_counts": {
+    "news": 0,
+    "claude": 1
+  }
+}
