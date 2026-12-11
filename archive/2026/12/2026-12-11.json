@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-11",
+  "news": [
+    {
+      "title": "Zyphra, self-speculative diffusion 모델 ZAYA1.5-8B-Diffusion 공개 (SWE-bench Verified 61.1%)",
+      "summary": "Zyphra가 총 8.8B·활성 1.3B 파라미터의 self-speculative diffusion 언어모델 ZAYA1.5-8B-Diffusion을 Apache 2.0으로 공개했다. 같은 가중치가 masked diffusion으로 토큰 블록을 초안 생성하고 동일한 forward pass에서 autoregressive로 검증하는 구조여서, 출력 분포는 기존 autoregressive 디코딩과 같게 유지하면서 단일 요청 기준 약 2.1배 빠른 디코딩을 얻었다(요청 4~64개에서는 1.7~1.8배). SWE-bench Verified 61.1%, 코딩·에이전트·추론 16개 평가 평균 49.5%로 Nemotron 3.5 Lightning과 비슷한 수준이라고 밝혔다.",
+      "url": "https://www.zyphra.com/our-work/zaya1.5-8b-diffusion"
+    },
+    {
+      "title": "Google, 8시간 녹음을 한 번에 처리하는 STT 모델 Gemini Transcribe 1 공개",
+      "summary": "Google이 녹음 파일용 batch 음성 인식 모델 Gemini Transcribe 1과 실시간 스트리밍용 Gemini Transcribe Live 1을 공개했다. 한 요청으로 최대 8시간 연속 오디오를 처리하고 93개 언어와 요청당 최대 1,000개 커스텀 용어를 지원하며, 단어 단위 타임스탬프와 최대 8명 화자 분리(15분 미만 녹음)를 제공한다. Artificial Analysis 비스트리밍 WER은 이전 모델의 2.6%에서 2.2%로 낮아졌고, Gemini API와 Google AI Studio에서 사용할 수 있다.",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+    },
+    {
+      "title": "On-Policy Self Distillation이 추론을 붕괴시키는 조건 분석 — \"thinking collapse\"는 학습 결함이 아닌 자동화",
+      "summary": "on-policy self-distillation(OPSD)은 정답 같은 특권 컨텍스트를 받은 자기 복제본에서 스스로 증류하는 post-training 기법으로, GRPO 등 검증 보상 기반 RL에 필적하면서 훨씬 짧은 추론을 만든다고 보고돼 왔다. 논문은 usable(V-) information 관점에서 특권 컨텍스트가 길고 정답과 관련이 깊을수록 추론이 짧아지고, 그 컨텍스트가 모델 자신이 생성한 rollout일 때 정확도가 급락하는 thinking collapse가 가장 강하게 나타난다고 분석했다. 저자들은 이를 반복 연습에 따른 자동화로 해석하며, 학생 모델이 교사의 컨텍스트 신뢰를 물려받아 악의적 컨텍스트에 더 쉽게 misalign될 수 있다는 미보고 실패 양상도 함께 제시했다.",
+      "url": "https://arxiv.org/abs/2612.17319v1"
+    }
+  ],
+  "claude_updates": [
+    {
+      "category": "생태계",
+      "title": "8월 Risk Report의 정렬·자동화 AI R&D 위험 평가 업데이트",
+      "content": "Anthropic이 8월 Risk Report의 평가를 갱신해 정렬 실패로 인한 파국적 위험을 \"very low\"에서 \"low\"로, 자동화된 AI R&D 위험을 \"low\"에서 \"uncertain\"으로 조정했고, 차기 프런티어 모델의 사전학습을 1월로 미루며 신규 프런티어 모델을 역량 연구에 쓰기 전 14일 대기 기간을 시험한다고 밝혔다.",
+      "special": false,
+      "id": "news::https://www.anthropic.com/news/risk-report-updates",
+      "url": "https://www.anthropic.com/news/risk-report-updates"
+    },
+    {
+      "category": "생태계",
+      "title": "Understanding the acceleration in AI capabilities — AI 역량 가속 모델링 공개",
+      "content": "연구 인력·컴퓨트, 아이디어 고갈, AI에 의한 AI 연구 자동화, 개선이 어려운 \"weak links\" 네 경로로 구성한 모델의 219개 시나리오 중 대부분에서 2028년 말까지 Anthropic Epoch Capabilities Index(AECI)가 현 프런티어보다 110점 이상 높은 300을 넘을 것으로 나타났으며, 저자들은 진전을 늦추려는 노력이 없다면 2028년 말까지 AI가 대부분의 인지 과제에서 최고 수준 인간을 크게 앞설 확률이 절반을 넘는다고 추정했다.",
+      "special": false,
+      "id": "news::https://www.anthropic.com/research/acceleration-in-ai-capabilities",
+      "url": "https://www.anthropic.com/research/acceleration-in-ai-capabilities"
+    },
+    {
+      "category": "모델/API",
+      "title": "Admin API로 claude.ai 프로젝트 태그 관리 (베타)",
+      "content": "Claude Enterprise 조직의 사용량·비용을 분류하는 project tag를 Admin API로 조회하고 값을 추가하며 claude.ai 프로젝트에 설정할 수 있게 됐고, 해당 Admin API는 베타다.",
+      "special": false,
+      "id": "rn::2026-12-10::project-tags",
+      "url": "https://platform.claude.com/docs/en/manage-claude/project-tags"
+    },
+    {
+      "category": "모델/API",
+      "title": "Message Batch 처리 요청에 `anthropic.messages.create` OpenTelemetry span 발행",
+      "content": "Message Batch에 담긴 각 요청이 처리될 때 `anthropic.messages.create` span이 발행되며, Full content 설정에서는 프롬프트와 응답까지 포함되므로 배치 생성 요청에 sampled 플래그를 끈 `traceparent` 헤더를 보내 끌 수 있다.",
+      "special": false,
+      "id": "rn::2026-12-10::message-batch-spans",
+      "url": "https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-messages-create-in-a-message-batch"
+    },
+    {
+      "category": "제품",
+      "title": "Claude Code v2.1.345",
+      "content": "`/workflows`에서 `p`를 눌러 실패·중단된 워크플로를 이미 끝난 에이전트를 다시 돌리지 않고 재개할 수 있게 됐고, Vertex AI Workforce Identity·Microsoft Entra ID 로그인과 관리형 설정 `permissions.webFetchAllowRulesSkipAsk`·`sandbox.allowManagedExcludedCommandsOnly`가 추가됐으며, Node.js 18·20에서 `npm install`이 6월 버전인 2.1.197을 설치하던 문제가 수정됐다.",
+      "special": false,
+      "id": "gh::claude-code::v2.1.345",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.345"
+    },
+    {
+      "category": "SDK",
+      "title": "anthropic-sdk-python v2.20.0",
+      "content": "usage·cost 리포트에 claude.ai Project 및 Project tag 기준 필터·그룹화가 추가되고 Admin API가 Project tag를 지원하며, beta 텔레메트리 대상에 `delivery_health.traces`가 추가됐다.",
+      "special": false,
+      "id": "gh::anthropic-sdk-python::v2.20.0",
+      "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.20.0"
+    },
+    {
+      "category": "SDK",
+      "title": "anthropic-sdk-typescript sdk-v1.20.0",
+      "content": "Python SDK와 같은 Project tag·claude.ai Project 기준 usage/cost 리포트 기능이 추가됐고, 요청 timeout이 응답 본문 읽기에도 적용되며 workload identity federation·profile 로그인 시에도 `fetchOptions`의 프록시·인증서 설정이 쓰이도록 수정됐다.",
+      "special": false,
+      "id": "gh::anthropic-sdk-typescript::sdk-v1.20.0",
+      "url": "https://github.com/anthropics/anthropic-sdk-typescript/releases/tag/sdk-v1.20.0"
+    }
+  ],
+  "specials": [],
+  "duplicate_counts": {
+    "news": 0,
+    "claude": 0
+  }
+}
