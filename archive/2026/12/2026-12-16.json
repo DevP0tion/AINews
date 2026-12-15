@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-16",
+  "news": [
+    {
+      "title": "Simon Willison, OpenAI GPT-6.3 'Astra' 영상·3D 생성 능력 실측",
+      "summary": "Simon Willison이 OpenAI의 GPT-6.3 Astra를 애니메이션·게임·3D 모델링 과제로 직접 시험한 후기를 올렸다. 'AI 슬롭 영상 만들기' 요청에 Astra는 이미지 도구로 레퍼런스 이미지 6장을 만든 뒤 C++ 약 1,635줄(및 Python·JavaScript)을 작성해 눈물 유체 시뮬레이션과 회전 코인, 합성 내레이션·음악이 들어간 30초 영상을 뽑아냈다. 자신의 게임 Battle Drones를 새 그래픽·아케이드 모드로 개선하는 작업도 해냈지만, Blender로 만든 카카포 렌더는 얼굴과 몸의 움직임이 어긋났다고 지적했다. 저자는 영상·애니메이션을 '코드로 푸는' 접근을 가장 인상적인 지점으로 꼽았다.",
+      "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
+    },
+    {
+      "title": "구글, 상시 대기형 개인 AI 에이전트 'Gemini Agent' 공개",
+      "summary": "구글이 단발성 질의응답과 장기 계획, 백그라운드 작업을 하나의 연속된 대화에서 처리하는 개인용 AI 에이전트 'Gemini Agent'를 공개했다. Gmail·캘린더·드라이브와 연동해 메일 초안 작성, 가격 비교를 수행하고 일부 지역에서는 지역 업체에 전화까지 걸며, 아침 브리핑을 보내되 일정 충돌이나 미납 청구서처럼 확인이 필요할 때만 먼저 알린다. 미국·캐나다·호주·한국의 18세 이상 개인 구글 계정 사용자에게 모바일·웹·데스크톱에서 무료로 제공되고, 메시지 발송·캘린더 수정·예약·결제 전에는 사용자 확인을 거친다.",
+      "url": "https://gemini.google/overview/agent/"
+    },
+    {
+      "title": "Sebastian Raschka, LLM 추론 메모리·속도 추정 계산기 공개",
+      "summary": "Sebastian Raschka가 자신의 LLM Architecture Gallery에 수록된 모델들의 추론 메모리(가중치 + KV 캐시)와 생성 속도를 추정하는 웹 계산기를 공개했다. 모델, 컨텍스트 길이(4K~128K), 배치 크기, 가중치 정밀도(FP32~2-bit), KV 캐시 정밀도, 메모리 예산과 예비율, 하드웨어 대역폭을 입력하면 결과가 나오고 주어진 GPU 메모리 예산 안에 들어가는 모델을 Artificial Analysis 지능 점수 기준으로 정렬해 보여준다. 추정치는 파라미터 수 반올림, 단일 디바이스 적재, 대역폭 활용률 기본 70%를 가정하며 런타임 오버헤드·activations·양자화 메타데이터는 제외한다.",
+      "url": "https://sebastianraschka.com/llm-architecture-gallery/memory-calculator/"
+    }
+  ],
+  "claude_updates": [
+    {
+      "category": "모델/API",
+      "title": "Plugins API 정식 출시 — 베타 헤더 폐지 및 응답 값 변경",
+      "content": "Plugins API가 베타를 벗어나 `ce-plugins-2026-09-01` 헤더 없이 호출할 수 있게 됐고(대신 유효한 `anthropic-version` 헤더 필요), 응답의 `content_scan.reason` 값이 하이픈에서 밑줄로 바뀌어(`credential-exposure` → `credential_exposure`) 해당 값을 비교하는 코드는 업그레이드 전 점검이 필요하다.",
+      "special": true,
+      "id": "rn::2026-12-14::plugins-api-ga",
+      "url": "https://platform.claude.com/docs/en/manage-claude/plugins-api"
+    },
+    {
+      "category": "제품",
+      "title": "Claude Code v2.1.347",
+      "content": "과거 PR로 `/code-review`를 시험해보는 `/eval-builder`(유료 플랜 베타), auto mode가 막은 동작을 그 자리에서 허용하는 프롬프트, 홈 폴더·디스크 전체·시스템 폴더에 대한 `rm`을 거부하는 보호 장치, `/desktop` 명령, IdP 기반 회사 로그인(`inferenceIdpOidc`) 등이 추가됐다.",
+      "special": false,
+      "id": "gh::claude-code::v2.1.347",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.347"
+    },
+    {
+      "category": "SDK",
+      "title": "anthropic-sdk-python v2.21.0",
+      "content": "삭제 응답에 `skill_id`·`message_batch_id` 등 명시적 ID 추가(기존 `id`는 deprecated), 사용량·비용 리포트에 chat·session 태그와 Claude Meetings 필터 추가와 함께 플러그인/마켓플레이스의 정식 지원이 반영됐으며, 베타 플러그인 타입의 `Beta` 접두사 제거와 `set`→`update` 메서드 개명 등 베타 사용자 대상 breaking change가 포함된다.",
+      "special": false,
+      "id": "gh::anthropic-sdk-python::v2.21.0",
+      "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.21.0"
+    },
+    {
+      "category": "SDK",
+      "title": "anthropic-sdk-typescript sdk-v1.21.0",
+      "content": "Python SDK와 동일하게 플러그인·마켓플레이스 정식 지원, 삭제 응답의 명명된 리소스 ID 추가, webhook 이벤트 데이터의 `session_id` 등 추가, `mcp_server_name_invalid` 오류 코드 추가가 반영됐다.",
+      "special": false,
+      "id": "gh::anthropic-sdk-typescript::sdk-v1.21.0",
+      "url": "https://github.com/anthropics/anthropic-sdk-typescript/releases/tag/sdk-v1.21.0"
+    },
+    {
+      "category": "SDK",
+      "title": "anthropic-sdk-typescript vertex-sdk-v1.2.1",
+      "content": "Google 자격증명 로드 실패 시 발생하던 unhandled rejection을 수정해, 해당 실패가 첫 요청에서 `APIConnectionError`로 전달되도록 했다.",
+      "special": false,
+      "id": "gh::anthropic-sdk-typescript::vertex-sdk-v1.2.1",
+      "url": "https://github.com/anthropics/anthropic-sdk-typescript/releases/tag/vertex-sdk-v1.2.1"
+    },
+    {
+      "category": "SDK",
+      "title": "anthropic-sdk-typescript foundry-sdk-v1.2.1",
+      "content": "README 예제가 `resource`에 호스트명 대신 리소스 이름을 넘기도록 수정됐고, 클라이언트에 배포 라우팅 기능이 없어 \"Using Model Deployments\" 절이 삭제됐다.",
+      "special": false,
+      "id": "gh::anthropic-sdk-typescript::foundry-sdk-v1.2.1",
+      "url": "https://github.com/anthropics/anthropic-sdk-typescript/releases/tag/foundry-sdk-v1.2.1"
+    },
+    {
+      "category": "생태계",
+      "title": "Anthropic Economic Index 리포트: Undercurrents",
+      "content": "2025년 이후 AI 노출도가 높은 산업에서 노동생산성이 더 빠르게 늘었고(AI만이 원인은 아님), AI 노출도에 따른 실업률·임금 격차는 팬데믹 이후 평탄했으며, 2024년 이후 컴퓨팅 전공 등록이 약 20% 감소했다는 분석을 담았다.",
+      "special": false,
+      "id": "news::https://www.anthropic.com/research/economic-index-december-2026-report",
+      "url": "https://www.anthropic.com/research/economic-index-december-2026-report"
+    }
+  ],
+  "specials": [
+    "Plugins API 정식 출시 — 베타 헤더 폐지 및 응답 값 변경"
+  ],
+  "duplicate_counts": {
+    "news": 0,
+    "claude": 0
+  }
+}
