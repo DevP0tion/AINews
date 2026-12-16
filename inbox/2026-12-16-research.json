@@ -1,10 +1,10 @@
 {
   "date": "2026-12-16",
-  "collected_at": "2026-12-15T15:35:54Z",
+  "collected_at": "2026-12-16T09:35:08Z",
   "consensus": {
     "005930.KS": {
       "price_targets": {
-        "current": 171700.0,
+        "current": 174000.0,
         "high": 690000.0,
         "low": 213000.0,
         "mean": 423777.78,
@@ -47,7 +47,7 @@
     },
     "000660.KS": {
       "price_targets": {
-        "current": 1155000.0,
+        "current": 1176000.0,
         "high": 4300000.0,
         "low": 1350000.0,
         "mean": 2728306.2,
@@ -90,7 +90,7 @@
     },
     "688825.SS": {
       "price_targets": {
-        "current": 40.07,
+        "current": 40.23,
         "high": 116.0,
         "low": 21.0,
         "mean": 67.68125,
