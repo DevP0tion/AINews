@@ -130,16 +130,6 @@
         "analyst": "류형근",
         "broker": "대신증권",
         "url": "http://consensus.hankyung.com/analysis/downpdf?report_idx=650524"
-      },
-      {
-        "report_idx": "650178",
-        "date": "2026-06-22",
-        "title": "SK하이닉스(000660) 2Q26 영업이익 63.7조원 전망",
-        "target_price": "3,500,000",
-        "opinion": "Buy",
-        "analyst": "-",
-        "broker": "iM증권",
-        "url": "http://consensus.hankyung.com/analysis/downpdf?report_idx=650178"
       }
     ],
     "005930": [
@@ -292,16 +282,6 @@
         "analyst": "류형근",
         "broker": "대신증권",
         "url": "http://consensus.hankyung.com/analysis/downpdf?report_idx=650249"
-      },
-      {
-        "report_idx": "650179",
-        "date": "2026-06-22",
-        "title": "삼성전자(005930) 중기 주가 상승세 유지 예상",
-        "target_price": "480,000",
-        "opinion": "Buy",
-        "analyst": "-",
-        "broker": "iM증권",
-        "url": "http://consensus.hankyung.com/analysis/downpdf?report_idx=650179"
       }
     ]
   }
