@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-20",
+  "news": [
+    {
+      "title": "구글 클라우드, 코딩 에이전트 토큰 소모를 줄이는 오픈소스 코드 그래프 SpannerCG 공개",
+      "summary": "구글 클라우드가 코딩 에이전트의 토큰 사용량을 줄이는 오픈소스 코드 그래프 인덱서 겸 MCP 도구 SpannerCG를 공개했다. 에이전트가 grep·find·파일 전체 읽기로 코드를 찾느라 턴과 토큰 예산의 40~60%를 소모한다는 문제의식에서, 심볼·호출 경로·레포 간 의존성을 Spanner에 그래프로 색인해 에이전트가 표적 질의를 하도록 바꿨다. 자체 A/B 테스트에서 토큰 최대 50%, 툴 호출 최대 65% 감소를 보고했으나 코드베이스 구조·언어·모델 추론 강도에 따라 절감폭이 달랐다고 밝혔고, MCP로 Claude Code·Google Antigravity·OpenAI Codex에 연결된다.",
+      "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
+    },
+    {
+      "title": "Anthropic만 배제한 'MIT + NO CLAUDE License(MITNC-1.0)' 등장",
+      "summary": "Anthropic이 차기 모델부터 LLM 사전학습 관련 연구 사용을 차단하겠다고 밝힌 뒤, 이에 반발해 MIT 라이선스에서 Anthropic만 제외한 MITNC-1.0이 공개돼 Hacker News에서 1,500점 이상을 받았다. 복제·수정·병합·배포·재실시권 등 MIT와 같은 권한을 주되 Anthropic과 그 계열사·크롤러·학습 및 평가 파이프라인·제품·내부 연구 모델은 일체의 권리에서 배제하고, EU DSM 지침 4조 3항 등에 따른 텍스트·데이터 마이닝 권리를 유보한다. 특정 조직을 겨냥한 제한이어서 OSI 오픈소스 정의는 충족하지 않는 source-available 라이선스라고 저자들이 직접 밝히고 있다.",
+      "url": "https://github.com/the-shop/mitnc"
+    },
+    {
+      "title": "Joint Discrete Diffusion(JoDD) — CRF 헤드로 이산 확산 모델의 토큰 결합분포를 모델링",
+      "summary": "이산 확산(discrete diffusion) 언어모델은 토큰을 병렬 생성하지만 한 스텝 안에서 토큰을 서로 독립으로 샘플링하기 때문에, 스텝 수를 줄이면 품질이 급격히 무너진다. JoDD는 고정(frozen)된 확산 백본 위에 작은 선형 체인 CRF 헤드를 얹어, 빠진 토큰들의 결합분포를 전체 어휘에 대해 정확히 정규화·주변화·샘플링할 수 있게 한다. arXiv cs.LG·cs.CL에 2026년 12월 17일 공개됐다.",
+      "url": "https://arxiv.org/abs/2612.29437v1"
+    }
+  ],
+  "claude_updates": [
+    {
+      "category": "모델/API",
+      "title": "Expanding our safeguards on AI research",
+      "content": "차기 Opus 모델부터 LLM 사전학습 데이터·토크나이저·아키텍처·옵티마이저·스케일링에 관한 작업을 기본 차단하고(앱에서는 이전 Claude 모델로 폴백, API 개발자는 옵트인 가능), 공개 모델이 사전학습 기법·아키텍처·커널 능력에서 더디게 향상되도록 학습 방식을 바꿨다 — 사기 탐지·추천 시스템 같은 비(非)LLM 머신러닝 작업은 대상이 아니며 Anthropic 내부 연구 모델에는 이 제한이 적용되지 않는다.",
+      "special": true,
+      "id": "news::https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+    },
+    {
+      "category": "제품",
+      "title": "조직 소유 플러그인의 Git 동기화 업데이트가 콘텐츠 스캔을 대기",
+      "content": "git 동기화로 올라온 조직 소유 플러그인 업데이트가 콘텐츠 스캔이 끝날 때까지 대기하는 동안 구성원은 기존 버전을 그대로 쓰게 되며(점진 적용), 최신 버전이 곧 제공 버전이라고 가정하는 Plugins API 코드는 수정해야 한다.",
+      "special": false,
+      "id": "rn::2026-12-18::plugins-content-scan",
+      "url": "https://platform.claude.com/docs/en/manage-claude/plugins-api#versions-and-the-served-version"
+    }
+  ],
+  "specials": [
+    "Expanding our safeguards on AI research"
+  ],
+  "duplicate_counts": {
+    "news": 0,
+    "claude": 6
+  }
+}
