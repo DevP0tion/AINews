@@ -134,6 +134,16 @@
     ],
     "005930": [
       {
+        "report_idx": "655115",
+        "date": "2026-12-23",
+        "title": "삼성전자(005930) 목표주가를 건드릴 변수는 없다",
+        "target_price": "350,000",
+        "opinion": "매수",
+        "analyst": "김운호",
+        "broker": "IBK투자증권",
+        "url": "http://consensus.hankyung.com/analysis/downpdf?report_idx=655115"
+      },
+      {
         "report_idx": "653749",
         "date": "2026-11-04",
         "title": "삼성전자(005930) STRESS TEST",
@@ -272,16 +282,6 @@
         "analyst": "손인준",
         "broker": "유진투자증권",
         "url": "http://consensus.hankyung.com/analysis/downpdf?report_idx=650459"
-      },
-      {
-        "report_idx": "650249",
-        "date": "2026-06-25",
-        "title": "삼성전자(005930) 두렵지 않다",
-        "target_price": "560,000",
-        "opinion": "Buy",
-        "analyst": "류형근",
-        "broker": "대신증권",
-        "url": "http://consensus.hankyung.com/analysis/downpdf?report_idx=650249"
       }
     ]
   }
