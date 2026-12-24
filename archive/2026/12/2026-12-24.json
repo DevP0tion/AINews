@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-24",
+  "news": [
+    {
+      "title": "inferrax: Rust + Metal 4.1 기반 Apple Silicon 전용 LLM 추론 엔진, 95B MoE를 23GiB에서 구동",
+      "summary": "Apple Silicon 전용으로 Rust와 Metal 4.1 커널만 사용해 작성된 추론 전용 LLM 엔진으로, 런타임에 Python·MLX·llama.cpp 없이 MLX SafeTensors 체크포인트를 직접 읽는다. 디스크 기준 46.55GiB인 95B-A7B MoE 모델(Mistral Large 5)을 mxfp4 양자화와 19GiB expert slab 풀 설정으로 최대 23.19GiB 메모리에서 호스팅했다고 밝혔으며, 이 구성에서 91.1 tok/s로 Apple MLX의 58.8 tok/s보다 빠르다고 주장한다. 토큰당 512개 expert 중 약 10개만 올리는 선택적 MoE 상주, 메모리 매핑 기반 지연 로딩, SLRU GPU slab 풀, speculative decoding 등을 기법으로 제시한다(수치는 모두 프로젝트 자체 M5 Max 벤치마크).",
+      "url": "https://github.com/erfanzar/inferrex"
+    },
+    {
+      "title": "Nested-MoE: 사전학습된 MoE 하나에서 메모리 예산별 모델 패밀리를 뽑아내는 프레임워크",
+      "summary": "MoE 모델은 토큰당 소수의 expert만 활성화하지만 라우팅 대상 expert 전체를 메모리에 올려야 해서, 고정된 체크포인트 하나로는 다양한 메모리 예산에 대응할 수 없다는 문제를 다룬다. 논문은 예산 구간별로 별도 체크포인트를 학습하면 저장 비용이 배로 늘고, width-slicing 방식의 supernet은 사전학습된 projection을 왜곡하며 one-shot pruning은 추론 능력을 망가뜨린다고 지적한다. 제안하는 Nested-MoE는 2단계 경량 프레임워크로, 사전학습된 MoE 하나를 expert를 온전히 유지한 채 메모리 예산별로 중첩된(nested) 서브모델 패밀리로 변환한다.",
+      "url": "https://arxiv.org/abs/2612.37744v1"
+    },
+    {
+      "title": "AI 에이전트 샌드박스: Firecracker와 gVisor 비교",
+      "summary": "에이전트 실행 환경 제공사 E2B가 마이크로VM 방식 Firecracker와 유저스페이스 커널 방식 gVisor를 격리·호환성·성능·GPU 지원 측면에서 비교했다. gVisor는 amd64 시스템콜 385개 중 295개만 전체 또는 부분 구현해 ext4 마운트 불가, iptables 부분 지원 등 제약이 있는 반면, Firecracker는 게스트 커널을 통째로 띄워 Docker를 포함한 표준 리눅스 소프트웨어를 그대로 실행할 수 있고 1 vCPU·128MiB 최소 구성에서 게스트 init까지 최대 125ms, VMM 스레드 메모리 오버헤드 최대 5MiB로 보고된다. 다만 NVIDIA GPU가 필요한 프로덕션 워크로드, Kubernetes 환경, KVM을 쓸 수 없는 호스트에서는 gVisor가 낫다고 정리했다(Firecracker를 운영하는 E2B의 글인 점은 감안 필요).",
+      "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes"
+    }
+  ],
+  "claude_updates": [
+    {
+      "category": "생태계",
+      "title": "Tools for building a golden library for all of mathematics",
+      "content": "수학자 David Jordan의 게스트 포스트로, Anthropic 엔지니어들과 함께 양자 위상수학의 현재 성과를 Lean으로 형식화하면서 형식 수학을 구축·검증·감사하기 위한 툴킷과 cobordism hypothesis를 포함한 핵심 결과 라이브러리를 만든 과정을 소개한다.",
+      "special": false,
+      "id": "news::https://www.anthropic.com/research/tools-for-a-golden-library",
+      "url": "https://www.anthropic.com/research/tools-for-a-golden-library"
+    },
+    {
+      "category": "제품",
+      "title": "Claude Code v2.1.357",
+      "content": "버그 수정과 안정성 개선만 포함된 릴리즈다.",
+      "special": false,
+      "id": "gh::claude-code::v2.1.357",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.357"
+    }
+  ],
+  "specials": [],
+  "duplicate_counts": {
+    "news": 0,
+    "claude": 4
+  }
+}
