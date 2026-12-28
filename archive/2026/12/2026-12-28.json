@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-28",
+  "news": [
+    {
+      "title": "엔비디아 AI 칩, 세계 EUV 노광 능력의 6~9% 소비 (Epoch AI 추정)",
+      "summary": "Epoch AI는 엔비디아 주력 AI 칩 생산이 2026년 세계 EUV 노광 능력의 약 5.8~8.9%를 소비한 것으로 추정했다. 2023년 0.6~1.2%에서 크게 오른 수치로, 증가분의 약 60%는 HBM 메모리가 차지했고 메모리 비중은 2023년 약 2%에서 2026년 약 58%로 추정됐다. 다만 노광 횟수 증가율은 2024년 4.6배에서 2025년 2.2배, 2026년 72%로 둔화됐으며, 수치는 몬테카를로 시뮬레이션(2만 회)의 5~95 백분위 구간이고 로직 수율이 최대 불확실성 요인이라고 밝혔다.",
+      "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share"
+    },
+    {
+      "title": "구글 딥마인드, Gemini에 암호해독 전용 안전장치 적용",
+      "summary": "구글 딥마인드는 12월 27일 최신 Gemini 모델(Carbon·Neon)에 널리 쓰이는 암호 체계를 깨거나 암호의 기반 가정을 약화시키는 용도를 막는 AI 기반 가드레일을 적용했다고 밝혔다. 생성형 AI 금지 사용 정책에도 '널리 쓰이는 암호의 보안을 저하시키는 사용 금지'를 명시할 예정이며, 배경으로 12월 2일 NSA·CISA·ONCD의 포스트양자 암호 전환 촉구 권고를 들었다. 포스트양자 암호 이식, 보안 검토, 암호학 교육, 수학적 증명 생성·검증은 계속 허용하고 과도한 거부를 줄이는 작업을 진행 중이라고 설명했다.",
+      "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+    },
+    {
+      "title": "RSIBench — AI 에이전트가 자기 하네스를 스스로 개선할 수 있는지 측정하는 벤치마크",
+      "summary": "모델 가중치는 고정한 채, 에이전트가 컨텍스트·도구·피드백 구성을 담당하는 자신의 harness를 작업 trajectory를 보고 수정하도록 하고 그 결과를 held-out 과제로 채점하는 벤치마크다. Terminal, Environment Learning, 소프트웨어 엔지니어링, 과학 4개 영역 100개 과제에서 7개 모델을 평가했다. Claude Opus 5는 held-out 전체에서 RSI lift +8.33%p를 기록한 반면 GPT-5.5는 +0.55%p에 그쳤고 과학 영역 held-out에서는 8.33%p 하락해, 저자들은 이런 자기개선 평가에 held-out 검증이 필수라고 주장했다.",
+      "url": "https://arxiv.org/abs/2612.41450v1"
+    }
+  ],
+  "claude_updates": [],
+  "specials": [],
+  "duplicate_counts": {
+    "news": 0,
+    "claude": 0
+  }
+}
