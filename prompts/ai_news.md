@@ -18,7 +18,7 @@
   - `news` / `engineering` / `research` — 해당 경로의 글. `published`는 sitemap lastmod
   - `page` — 루트 경로의 `claude-*` 페이지(모델 발표 등). sitemap에 날짜가 없어 `published`는 비어 있고, 수집기가 처음 발견한 날짜가 `first_seen`에 있다
 - `claude_release_notes_md` — Claude Platform(API·SDK·Console) 릴리즈 노트 원본 markdown
-- `claude_apps_release_notes` — Claude 앱(웹·데스크톱·모바일) 릴리즈 노트. 최신 날짜 섹션 몇 개가 `{date, heading, text}`로 들어 있다. `text` 안의 `(https://...)`는 원문 링크다
+- `claude_apps_release_notes` — claude.com/changelog 최신 항목. `{id, date, title, url, summary}`로 들어 있다. 앱뿐 아니라 Claude Code·Platform·모델 소식도 섞여 있고, `summary`는 비어 있을 수 있다
 - `github_releases.{claude_code, sdk_python, sdk_typescript}` — GitHub Releases
 - `hn_ai_stories` — Hacker News top 스토리 중 AI 관련
 - `arxiv_recent` — arxiv cs.LG, cs.CL 최신 (참고용)
@@ -53,7 +53,7 @@
   - `section: page`는 새로 생긴 페이지라는 뜻일 뿐 발행일이 아니다. 원문에서 발표 내용·날짜를 확인하고, 이미 지난 발표를 정리한 소개 페이지면 제외한다
   - 이 확인은 **`WebFetch`를 쓸 가치가 가장 높은 곳**이다. `anthropic_news` 후보가 여러 건이면 `section: page`를 먼저, 나머지는 `published`가 최신인 것부터 확인한다
 - `claude_release_notes_md` → **오늘~어제 날짜 섹션만** 추출
-- `claude_apps_release_notes` → `date`가 **오늘~어제인 섹션만**. 카테고리는 "제품" (모델 출시 공지면 "모델/API"). 같은 변경이 `claude_release_notes_md`나 `anthropic_news`에도 있으면 하나만 남긴다
+- `claude_apps_release_notes` → `date`가 **오늘~어제인 항목만**. 카테고리는 "제품" (모델·API 소식이면 "모델/API"). 같은 변경이 `claude_release_notes_md`·`anthropic_news`·`github_releases`에도 있으면 그쪽을 남기고 여기서는 뺀다. `summary`가 비어 있으면 `url`을 `WebFetch`로 확인한다
 - `github_releases.*` → `published_at`이 오늘~어제인 것만. sdk_python/sdk_typescript는 카테고리 "SDK", claude_code는 "제품"
 
 **카테고리**: "모델/API" | "제품" | "SDK" | "문서" | "생태계" 중 하나
@@ -92,7 +92,7 @@
 | `github_releases.*` | `gh::{repo}::{tag}` | `gh::anthropic-sdk-python::v0.121.0` |
 | `anthropic_news` | `news::{url}` | `news::https://www.anthropic.com/news/...` |
 | `claude_release_notes_md` | `rn::{날짜 섹션}::{항목 핵심 키워드}` | `rn::2026-08-06::opus-5-ga` |
-| `claude_apps_release_notes` | `app::{date}::{항목 핵심 키워드}` | `app::2026-10-07::monthly-api-credits` |
+| `claude_apps_release_notes` | 원본 JSON의 `id` 값 그대로 | `app::projects-can-message-each-other` |
 
 - `repo`: 아래 표대로만 매핑한다. **추론·축약 금지** (owner 접두사 `anthropics/`는 붙이지 않는다).
   | 인박스 키 | `repo` 값 |
@@ -103,8 +103,7 @@
 - `tag`: 원본 JSON의 `tag` 필드 값 그대로 (`v` 접두사 포함, 가공 금지).
 - `news::`의 `url`: 원본 JSON의 `url` 값 그대로. `section`과 무관하게 `anthropic_news` 항목은 전부 `news::`를 쓴다.
 - `rn::`의 날짜 섹션: 릴리즈 노트 원문의 날짜 헤딩 그대로 (`YYYY-MM-DD`). 키워드는 원문에서 따온 **영문 소문자 + 하이픈** (예: `opus-5-ga`, `mcp-oauth`). 번역·의역 금지.
-- `app::`의 `date`: 원본 JSON의 `date` 값 그대로. 키워드 규칙은 `rn::`과 같다 (각 항목의 굵은 제목에서 따온다).
-- `app::` 항목의 `url`: `text` 안에 그 항목의 링크가 있으면 그것을, 없으면 `https://support.claude.com/en/articles/12138966-release-notes`.
+- `app::` 항목의 `url`: 원본 JSON의 `url` 값 그대로.
 
 선정할 것이 없으면 빈 배열로: `{"news": [], "claude_updates": []}`
 

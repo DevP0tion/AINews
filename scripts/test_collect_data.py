@@ -8,8 +8,9 @@ import tempfile
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import collect_data  # noqa: E402
 from collect_data import (  # noqa: E402
-    detect_new_root_pages, fetch_anthropic_news, fetch_hn_ai_stories, is_seen,
-    load_seen_urls, parse_apps_release_notes, parse_sitemap, parse_us_date,
+    detect_new_root_pages, fetch_anthropic_news, fetch_claude_apps_release_notes,
+    fetch_hn_ai_stories, is_seen, load_seen_urls, merge_changelog,
+    parse_changelog_html, parse_changelog_rss, parse_sitemap, parse_us_date,
     select_section_posts,
 )
 
@@ -116,46 +117,66 @@ assert parse_us_date("October 2026") is None
 assert parse_us_date("Smarch 1, 2026") is None
 assert parse_us_date("February 30, 2026") is None
 
-# --- parse_apps_release_notes -------------------------------------------------
+# --- Claude changelog (RSS + HTML) --------------------------------------------
 
-HTML = """
-<html><body><h1>Release notes</h1>
-<article class="x">
-<div><h2 id="a">October 2026</h2></div>
-<div><h3 id="b">October 7, 2026</h3></div>
-<div><p><b>Claude Haiku 5.5 launch</b></p></div>
-<div><p>We just launched Claude Haiku 5.5. See
-  <b><a href="https://www.anthropic.com/claude-haiku-5-5">Claude Haiku 5.5</a></b>.</p></div>
-<div><p> </p></div>
-<div><ul><li><div><p><b>Cowork GA.</b> Now &amp; forever.</p></div></li>
-<li><div><p>Second bullet</p></div></li></ul></div>
-<div><p>After list</p></div>
-<div><h2>September 2026</h2></div>
-<div><h3>September 28, 2026</h3></div>
-<div><p>Sonnet 5.5</p></div>
-<div><h3>Not a date</h3></div>
-<div><p>orphan</p></div>
-</article>
-<h2>Related Articles</h2><p>outside</p>
-</body></html>
-"""
+assert parse_us_date("Dec 21, 2026") == "2026-12-21"
 
-secs = parse_apps_release_notes(HTML)
-assert [s["date"] for s in secs] == ["2026-10-07", "2026-09-28"], secs
-assert secs[0]["heading"] == "October 7, 2026"
-assert secs[0]["text"].split("\n") == [
-    "Claude Haiku 5.5 launch",
-    "We just launched Claude Haiku 5.5. See Claude Haiku 5.5 "
-    "(https://www.anthropic.com/claude-haiku-5-5).",
-    "- Cowork GA. Now & forever.",
-    "- Second bullet",
-    "After list",
-], secs[0]["text"]
-assert secs[1]["text"] == "Sonnet 5.5", secs[1]
-assert "outside" not in json.dumps(secs) and "orphan" not in json.dumps(secs)
+C = "https://claude.com/changelog/"
+RSS = f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>Claude changelog</title>
+<item><title>Alpha &amp; more</title><link>{C}alpha</link>
+<pubDate>Tue, 22 Dec 2026 17:09:39 GMT</pubDate></item>
+<item><title>Beta</title><link>{C}beta</link>
+<pubDate>Mon, 21 Dec 2026 10:00:00 GMT</pubDate></item>
+<item><title>No date</title><link>{C}nodate</link></item>
+</channel></rss>"""
+PAGE = """<html><body><h2>Changelog</h2><p>outside</p>
+<article class="hash1"><div><span>Dec 21, 2026</span>
+<h2><a href="/changelog/alpha">Alpha &amp; more</a></h2>
+<div><p>Alpha <a href="/x">summary</a>.</p><p>second</p></div><a href="/changelog?x=1">Tag</a></div></article>
+<article class="hash2"><span>Dec 20, 2026</span>
+<h2><a href="/changelog/gamma">Gamma</a></h2></article>
+<article><h2><a href="/changelog/broken">No date</a></h2></article>
+</body></html>"""
 
-assert len(parse_apps_release_notes(HTML, limit=1)) == 1
-assert parse_apps_release_notes("<html><p>no article</p></html>") == []
+rss = parse_changelog_rss(RSS)
+assert [(i["id"], i["date"]) for i in rss] == [
+    ("app::alpha", "2026-12-23"),      # 17:09 GMT → KST 다음날
+    ("app::beta", "2026-12-21"),
+], rss
+assert rss[0]["title"] == "Alpha & more" and rss[0]["url"] == C + "alpha"
+
+page = parse_changelog_html(PAGE)
+assert [(i["id"], i["date"], i["summary"]) for i in page] == [
+    ("app::alpha", "2026-12-21", "Alpha summary."),
+    ("app::gamma", "2026-12-20", ""),
+], page
+
+merged = merge_changelog(rss, page)
+assert [(i["id"], i["date"], i["summary"]) for i in merged] == [
+    ("app::alpha", "2026-12-23", "Alpha summary."),   # 날짜는 RSS, 요약은 HTML
+    ("app::beta", "2026-12-21", ""),
+    ("app::gamma", "2026-12-20", ""),                  # HTML에만 있는 항목
+], merged
+assert len(merge_changelog(rss, page, limit=1)) == 1
+
+
+def changelog_source(rss_text, page_text):
+    def get(url, **kw):
+        text = rss_text if url.endswith("rss.xml") else page_text
+        if text is None:
+            raise RuntimeError("down")
+        return text
+    return get
+
+
+# 한쪽이 실패해도 나머지로 채운다
+collect_data.http_get_text = changelog_source(None, PAGE)
+assert fetch_claude_apps_release_notes() == page
+collect_data.http_get_text = changelog_source(RSS, None)
+assert fetch_claude_apps_release_notes() == rss
+collect_data.http_get_text = changelog_source(None, None)
+assert fetch_claude_apps_release_notes() == []
 
 # --- seen_urls 필터 (HN·arxiv 기보도 제외) --------------------------------------
 

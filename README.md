@@ -112,7 +112,7 @@ AINews/
 │   ├── test_send_discord.py          # embed에서 SDK 제외 self-check
 │   ├── test_stock_report.py          # 주식 검증·중복·재시도·렌더링 self-check
 │   ├── test_level_context.py         # 레벨 컨텍스트·주간 통계 self-check
-│   └── test_collect_data.py          # sitemap·앱 릴리즈 노트 파서·기보도 필터 self-check
+│   └── test_collect_data.py          # sitemap·Claude changelog 파서·기보도 필터 self-check
 ├── state/
 │   ├── seen_urls.json                # AI/IT 뉴스 URL 인덱스 (영구 누적)
 │   ├── seen_claude.json              # Claude 업데이트 항목 키
@@ -218,8 +218,9 @@ Claude에게 전달되는 지침은 `prompts/` 아래 세 파일에 나뉘어 �
     파일이 없으면 첫 실행은 기준선만 만들고 아무것도 넘기지 않는다 (기존 페이지는 `null`로 기록)
 - **Claude Platform 릴리즈 노트** — https://platform.claude.com/docs/en/release-notes/overview.md (raw markdown).
   예전 주소 `docs.claude.com/en/release-notes/*`는 여기로 301된다
-- **Claude 앱 릴리즈 노트** — https://support.claude.com/en/articles/12138966-release-notes
-  HTML 본문을 날짜(`<h3>`) 단위로 잘라 최신 5개 섹션을 `{date, heading, text}`로 담는다
+- **Claude changelog(앱 등)** — https://claude.com/changelog/rss.xml (목록·날짜·링크) + https://claude.com/changelog (한 줄 요약).
+  합쳐서 최신 30건을 `{id, date, title, url, summary}`로 담는다. 한쪽이 실패하면 나머지로 채우고 `::warning::`을 남긴다.
+  예전 주소 `support.claude.com/en/articles/12138966-release-notes`는 여기로 리다이렉트된다
 - **GitHub Releases API** — `anthropics/claude-code`, `anthropics/anthropic-sdk-python`, `anthropics/anthropic-sdk-typescript`
 - **Hacker News** top stories 중 AI 키워드 매치
 - **arxiv** cs.LG / cs.CL 최신 (참고용)
@@ -432,11 +433,11 @@ HN은 뺀 자리를 다음 후보로 채워 최대 15건을 유지한다.
 - **뉴스**: URL 정규화 (scheme/host 소문자화, trailing slash 제거, tracking param 제거, fragment 제거) 후 완전 일치
   - 같은 정규화로 수집 단계(`collect_data.py`)에서도 HN·arxiv 기보도 후보를 미리 뺀다
 - **Claude 업데이트**: curate 단계가 부여한 `id` 완전 일치.
-  `id`는 원본에서 따온 안정적 값 — `gh::{repo}::{tag}` / `news::{url}` / `rn::{날짜}::{키워드}` / `app::{날짜}::{키워드}`.
+  `id`는 원본에서 따온 안정적 값 — `gh::{repo}::{tag}` / `news::{url}` / `rn::{날짜}::{키워드}` / `app::{changelog URL slug}`.
   (title은 매일 재작성되는 자유 문구라 키로 쓰지 않는다.)
   - `id`가 없는 레거시 항목은 `{category}::{title_normalized}` 키로 fallback
   - `gh::`·`news::` 항목은 `url::{normalized_url}`도 보조 키로 함께 대조
-    (`rn::`·`app::` 릴리즈 노트는 여러 항목이 같은 URL을 공유하므로 제외)
+    (`rn::`은 여러 항목이 같은 URL을 공유하고, `app::`은 `id`가 이미 URL slug라 제외)
 - **주식 뉴스**: URL 정규화 후 완전 일치. 인덱스는 `state/seen_stock_urls.json`으로
   AI/IT 뉴스와 분리돼 있어 한쪽이 다른 쪽 기사를 가리지 않는다.
   시장 전반 뉴스와 종목별 뉴스가 같은 실행 안에서 겹치는 것은 허용한다.

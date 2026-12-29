@@ -12,7 +12,7 @@ AI 판단이 필요한 부분(한국어 요약, top 선정, specials 판정)은 
     "anthropic_news": [{"title", "url", "summary", "published", "section",
                         "first_seen"(section=page만)}],
     "claude_release_notes_md": "raw markdown",
-    "claude_apps_release_notes": [{"date", "heading", "text"}],
+    "claude_apps_release_notes": [{"id", "date", "title", "url", "summary"}],
     "github_releases": {
       "claude_code": [{"title", "url", "body", "published"}],
       "sdk_python": [...],
@@ -37,6 +37,7 @@ import os
 import pathlib
 import re
 import sys
+from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from xml.etree import ElementTree
 
@@ -230,18 +231,21 @@ def fetch_anthropic_news(target_date: str, seen_path: pathlib.Path = SEEN_PAGES_
     return pages + posts
 
 
-CLAUDE_APPS_RN_URL = "https://support.claude.com/en/articles/12138966-release-notes"
-APPS_RN_SECTIONS = 5        # 최신 날짜 섹션 몇 개를 넘길지 (리포트 대상은 오늘~어제분뿐)
-APPS_RN_SECTION_MAX = 3000  # 섹션 하나의 본문 상한 (자)
+CHANGELOG_BASE = "https://claude.com"
+CHANGELOG_URL = CHANGELOG_BASE + "/changelog"
+CHANGELOG_RSS_URL = CHANGELOG_URL + "/rss.xml"
+CHANGELOG_LIMIT = 30  # 리포트 대상은 오늘~어제분뿐이지만 모델 출시일엔 하루 10건을 넘는다
+KST = datetime.timezone(datetime.timedelta(hours=9))
 MONTHS = {
     m: i for i, m in enumerate(
         ["january", "february", "march", "april", "may", "june", "july",
          "august", "september", "october", "november", "december"], start=1)
 }
+MONTHS.update({m[:3]: i for m, i in list(MONTHS.items())})
 
 
 def parse_us_date(text: str) -> str | None:
-    """'October 7, 2026' → '2026-10-07'. 형식이 다르면 None (locale에 의존하지 않는다)."""
+    """'October 7, 2026'·'Oct 7, 2026' → '2026-10-07'. 형식이 다르면 None."""
     m = re.fullmatch(r"([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})", text.strip())
     if not m or m.group(1).lower() not in MONTHS:
         return None
@@ -252,95 +256,113 @@ def parse_us_date(text: str) -> str | None:
         return None
 
 
-class _AppsReleaseNotesParser(HTMLParser):
-    """support.claude.com 릴리즈 노트 본문(<article>)을 날짜 헤딩(<h3>) 단위로 자른다.
+def changelog_item(url: str, title: str, date: str, summary: str = "") -> dict:
+    # id는 URL slug로 만든다. RSS와 HTML의 날짜가 하루 다를 수 있어 날짜는 넣지 않는다.
+    slug = url.rstrip("/").rsplit("/", 1)[-1]
+    return {"id": f"app::{slug}", "date": date, "title": title,
+            "url": url, "summary": summary}
 
-    Intercom 마크업: <h2>월</h2> <h3>날짜</h3> <p>…</p> <ul><li><div><p>…</p></div></li></ul>
-    링크는 '텍스트 (href)'로 남겨 curate 단계가 출처 URL로 쓸 수 있게 한다.
+
+def parse_changelog_rss(xml: str) -> list[dict]:
+    """changelog RSS → 항목 목록. 날짜는 pubDate를 KST로 바꾼 값, summary는 비어 있다."""
+    out = []
+    for el in ElementTree.fromstring(xml).iter("item"):
+        title = " ".join((el.findtext("title") or "").split())
+        url = (el.findtext("link") or "").strip()
+        try:
+            published = parsedate_to_datetime(el.findtext("pubDate") or "")
+        except (TypeError, ValueError):
+            published = None
+        if not title or not url or published is None:
+            log(f"WARN changelog_rss: 필드 누락 항목 skip: {title!r} {url!r}")
+            continue
+        out.append(changelog_item(url, title, published.astimezone(KST).date().isoformat()))
+    return out
+
+
+class _ChangelogParser(HTMLParser):
+    """changelog 페이지의 <article>마다 날짜·제목·링크·요약을 뽑는다.
+
+    class 이름은 빌드마다 바뀌는 해시라 쓰지 않는다. 구조만 본다:
+    <article> … <span>Dec 21, 2026</span> <h2><a href="/changelog/slug">제목</a></h2> … <p>요약</p>
     """
-    BLOCKS = {"p", "li", "h2", "h3"}
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.in_article = False
-        self.li_depth = 0
-        self.tag: str | None = None
-        self.buf: list[str] = []
-        self.href: str | None = None
-        self.sections: list[dict] = []
+        self.cur: dict | None = None
+        self.field: str | None = None
+        self.posts: list[dict] = []
 
     def handle_starttag(self, tag, attrs):
         if tag == "article":
-            self.in_article = True
+            self.cur = {"href": "", "date": "", "title": "", "summary": ""}
+            self.field = None
+        elif self.cur is None:
             return
-        if not self.in_article:
-            return
-        if tag in self.BLOCKS:
-            self._flush()
-            self.tag = tag
-        if tag == "li":
-            self.li_depth += 1
-        elif tag == "a":
-            self.href = dict(attrs).get("href")
+        elif tag == "h2":
+            self.field = "title"
+        elif tag == "a" and self.field == "title":
+            self.cur["href"] = dict(attrs).get("href") or ""
+        elif tag == "p" and self.cur["title"] and not self.cur["summary"]:
+            self.field = "summary"
 
     def handle_endtag(self, tag):
+        if self.cur is None:
+            return
         if tag == "article":
-            self._flush()
-            self.in_article = False
-            return
-        if not self.in_article:
-            return
-        if tag in self.BLOCKS:
-            self._flush()
-        if tag == "li":
-            self.li_depth = max(0, self.li_depth - 1)
-        elif tag == "a" and self.href:
-            if self.tag:
-                self.buf.append(f" ({self.href})")
-            self.href = None
+            self.posts.append(self.cur)
+            self.cur = None
+        elif (tag, self.field) in (("h2", "title"), ("p", "summary")):
+            self.field = None
 
     def handle_data(self, data):
-        if self.in_article and self.tag:
-            self.buf.append(data)
-
-    def _flush(self):
-        text = " ".join("".join(self.buf).split())
-        tag, self.tag, self.buf = self.tag, None, []
-        if not text or tag == "h2":  # h2는 월 구분 헤딩이라 버린다
+        if self.cur is None:
             return
-        if tag == "h3":
-            self.sections.append({"heading": text, "lines": []})
-        elif self.sections:
-            bullet = "- " if self.li_depth > 0 else ""
-            self.sections[-1]["lines"].append(bullet + text)
+        if self.field:
+            self.cur[self.field] += data
+        elif not self.cur["date"]:
+            self.cur["date"] = parse_us_date(data) or ""
 
 
-def parse_apps_release_notes(html: str, limit: int = APPS_RN_SECTIONS) -> list[dict]:
-    """릴리즈 노트 HTML → 최신 limit개 날짜 섹션 [{"date", "heading", "text"}]."""
-    p = _AppsReleaseNotesParser()
+def parse_changelog_html(html: str) -> list[dict]:
+    """changelog HTML → 항목 목록. 날짜는 페이지에 표시된 날짜(미국 기준)."""
+    p = _ChangelogParser()
     p.feed(html)
     p.close()
     out = []
-    for s in p.sections:
-        date = parse_us_date(s["heading"])
-        if not date:
-            log(f"WARN apps_release_notes: 날짜로 읽히지 않는 헤딩 skip: {s['heading']!r}")
+    for post in p.posts:
+        title = " ".join(post["title"].split())
+        if not title or not post["date"] or not post["href"].startswith("/changelog/"):
+            log(f"WARN changelog_html: 필드 누락 항목 skip: {title!r}")
             continue
-        out.append({
-            "date": date,
-            "heading": s["heading"],
-            "text": "\n".join(s["lines"])[:APPS_RN_SECTION_MAX],
-        })
-    out.sort(key=lambda s: s["date"], reverse=True)
-    return out[:limit]
+        out.append(changelog_item(CHANGELOG_BASE + post["href"], title, post["date"],
+                                  " ".join(post["summary"].split())))
+    return out
+
+
+def merge_changelog(rss: list[dict], page: list[dict],
+                    limit: int = CHANGELOG_LIMIT) -> list[dict]:
+    """RSS 항목에 HTML 요약을 붙이고, RSS에 없는 HTML 항목을 더한다. 최신순 limit건."""
+    merged = {it["id"]: dict(it) for it in rss}
+    for it in page:
+        if it["id"] in merged:
+            merged[it["id"]]["summary"] = it["summary"]
+        else:
+            merged[it["id"]] = dict(it)
+    return sorted(merged.values(), key=lambda it: it["date"], reverse=True)[:limit]
 
 
 def fetch_claude_apps_release_notes() -> list[dict]:
-    """Claude 앱(웹·데스크톱·모바일) 릴리즈 노트. 0건이면 WARN 후 빈 배열."""
-    sections = parse_apps_release_notes(http_get_text(CLAUDE_APPS_RN_URL))
-    if not sections:
-        log("WARN apps_release_notes: 날짜 섹션 0건 — 페이지 구조 변경 여부 점검 필요")
-    return sections
+    """Claude changelog. RSS와 HTML 중 한쪽이 실패해도 나머지로 채운다."""
+    rss = safe("changelog_rss",
+               lambda: parse_changelog_rss(http_get_text(CHANGELOG_RSS_URL)), [])
+    page = safe("changelog_html",
+                lambda: parse_changelog_html(http_get_text(CHANGELOG_URL)), [])
+    # 0건이어도 실행은 성공하므로 Actions 요약에 보이도록 annotation으로 남긴다
+    for name, items in (("RSS", rss), ("HTML", page)):
+        if not items:
+            print(f"::warning::Claude changelog {name} 0건 — 주소·구조 변경 여부 점검 필요")
+    return merge_changelog(rss, page)
 
 
 def fetch_claude_release_notes() -> str:
